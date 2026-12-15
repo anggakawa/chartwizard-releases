@@ -1,21 +1,21 @@
 # A snapshot of the scanner, for the strip under the hero, and the hero chart's legend. Every ticker, company and price here is
 # fictitious: an invented market the app scanned, not real market data.
-date: 20261029
-chart: {"code":"ARNB","name":"Bank Arunika Nusantara Tbk","o":"3,370","h":"3,400","l":"3,340","c":"3,380","up":true,"change":"+20","pct":"+0.60%","pattern_date":"2026-10-20","score":"0.42","status":"confirmed","target":"4,710","invalidation":"3,190"}
+date: 20261214
+chart: {"code":"ARNB","name":"Bank Arunika Nusantara Tbk","o":"3,540","h":"3,590","l":"3,510","c":"3,550","up":true,"change":"+20","pct":"+0.57%","pattern_date":"2026-12-02","score":"0.86","status":"confirmed","target":"3,880","invalidation":"3,190"}
 setups:
+  - { code: ARNB, pattern: "Double bottom", bias: bullish, status: confirmed }
+  - { code: CIMD, pattern: "Cup and handle", bias: bullish, status: breakout }
+  - { code: NABL, pattern: "Ascending triangle", bias: bullish, status: forming }
+  - { code: RAOI, pattern: "Double top", bias: bearish, status: confirmed }
+  - { code: SETI, pattern: "Trendline up", bias: bullish, status: confirmed }
+  - { code: WIFM, pattern: "Support", bias: bullish, status: confirmed }
+  - { code: DABR, pattern: "Trendline down", bias: bearish, status: confirmed }
+  - { code: ANTK, pattern: "Resistance", bias: bearish, status: confirmed }
+  - { code: GASS, pattern: "Regular bullish RSI", bias: bullish, status: forming }
+  - { code: KAPA, pattern: "Double bottom", bias: bullish, status: confirmed }
   - { code: ARSI, pattern: "Regular bearish RSI", bias: bearish, status: breakout }
-  - { code: NABL, pattern: "Regular bearish RSI", bias: bearish, status: forming }
-  - { code: CIMD, pattern: "Regular bullish RSI", bias: bullish, status: forming }
   - { code: INPK, pattern: "Hidden bearish RSI", bias: bearish, status: breakout }
-  - { code: WIFM, pattern: "Cup and handle", bias: bullish, status: breakout }
   - { code: CEPS, pattern: "Double bottom", bias: bullish, status: forming }
-  - { code: RAOI, pattern: "Regular bearish RSI", bias: bearish, status: breakout }
-  - { code: ANTK, pattern: "Regular bullish RSI", bias: bullish, status: confirmed }
-  - { code: DABR, pattern: "Double top", bias: bearish, status: forming }
   - { code: JAWJ, pattern: "Ascending triangle", bias: bullish, status: forming }
-  - { code: GASS, pattern: "Ascending triangle", bias: bullish, status: forming }
-  - { code: BAAM, pattern: "Double bottom", bias: bullish, status: forming }
-  - { code: KAPA, pattern: "Double bottom", bias: bullish, status: forming }
-  - { code: GANM, pattern: "Regular bullish RSI", bias: bullish, status: forming }
   - { code: SETI, pattern: "Head and shoulders", bias: bearish, status: forming }
   - { code: NITM, pattern: "Regular bearish RSI", bias: bearish, status: forming }

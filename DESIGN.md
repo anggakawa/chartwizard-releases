@@ -1,60 +1,68 @@
 ---
 name: Chartwizard
-description: Download site for Chartwizard in the Codewizard system. Monochrome paper and ink around the app's own screenshots.
+description: Product site for an open-core, local-first IDX charting app. Warm paper, deep ink, one signal green, an editorial serif accent and a living chart.
 colors:
-  paper: "#ffffff"
-  ink: "#1a1a1a"
-  caption: "#4a4a4a"
-  dust: "#2a2a2a"
-  faint: "#b4b4b1"
-  hairline: "#e6e6e4"
-  row-wash: "#f3f3f1"
-  selection: "#e8e8e6"
+  paper: "#f6f3ea"
+  paper-2: "#eee9dc"
+  surface: "#fffdf7"
+  ink: "#11150f"
+  ink-2: "#2d342a"
+  muted: "#5f6558"
+  line: "#d8d3c4"
+  signal: "#196b4f"
+  signal-2: "#2b8a67"
+  lime: "#b9f46b"
+  coral: "#d95d46"
+  gold: "#d2a33a"
+  dark: "#0a0f0c"
+  dark-2: "#101711"
+  dark-muted: "#a8b0a2"
+  dark-ink: "#f4f6eb"
 typography:
+  display:
+    fontFamily: "Instrument Sans, Segoe UI, sans-serif"
+    fontSize: "clamp(3.2rem, 6.6vw, 6.4rem)"
+    fontWeight: 600
+    lineHeight: 0.82
+    letterSpacing: "-0.065em"
   headline:
     fontFamily: "Instrument Sans, Segoe UI, sans-serif"
-    fontSize: "clamp(2.2rem, 6vw, 3.6rem)"
+    fontSize: "clamp(2.3rem, 5vw, 4.2rem)"
     fontWeight: 600
-    lineHeight: 0.96
-    letterSpacing: "-0.045em"
-  title:
-    fontFamily: "Instrument Sans, Segoe UI, sans-serif"
-    fontSize: "clamp(1.8rem, 3vw, 2.4rem)"
-    fontWeight: 600
-    lineHeight: 1.12
-    letterSpacing: "-0.035em"
+    lineHeight: 0.98
+    letterSpacing: "-0.05em"
+  editorial:
+    fontFamily: "Instrument Serif, Georgia, serif"
+    fontSize: "1em"
+    fontWeight: 400
+    fontStyle: italic
+    letterSpacing: "-0.055em"
   lead:
     fontFamily: "Instrument Sans, Segoe UI, sans-serif"
-    fontSize: "clamp(1.2rem, 2vw, 1.45rem)"
-    fontWeight: 600
-    lineHeight: 1.45
-    letterSpacing: "-0.015em"
+    fontSize: "clamp(1.05rem, 1.4vw, 1.22rem)"
+    fontWeight: 400
+    lineHeight: 1.65
   body:
     fontFamily: "Instrument Sans, Segoe UI, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
-    lineHeight: 1.55
-    letterSpacing: "normal"
+    lineHeight: 1.6
   label:
     fontFamily: "Instrument Sans, Segoe UI, sans-serif"
     fontSize: "0.875rem"
-    fontWeight: 400
-    lineHeight: 1.55
-    letterSpacing: "normal"
-  small:
-    fontFamily: "Instrument Sans, Segoe UI, sans-serif"
-    fontSize: "0.75rem"
-    fontWeight: 400
-    lineHeight: 1.55
-    letterSpacing: "normal"
-  code:
+    fontWeight: 500
+  mono:
     fontFamily: "ui-monospace, Cascadia Mono, Consolas, monospace"
-    fontSize: "0.875em"
-    fontWeight: 400
-    lineHeight: 1.4
-    letterSpacing: "normal"
+    fontSize: "0.68rem"
+    fontWeight: 500
+    letterSpacing: "0.1em"
 rounded:
-  none: "0"
+  xs: "8px"
+  sm: "12px"
+  md: "18px"
+  lg: "28px"
+  xl: "44px"
+  pill: "999px"
 spacing:
   "1": "0.25rem"
   "2": "0.5rem"
@@ -66,237 +74,315 @@ spacing:
   "8": "2.5rem"
   "9": "3rem"
   "10": "4rem"
-  sheet-x: "clamp(1.25rem, 4vw, 3.5rem)"
-  section: "clamp(4rem, 8vw, 6.5rem)"
+  "11": "5rem"
+  gutter: "max(clamp(1.25rem, 4vw, 3.5rem), calc((100vw - 78rem) / 2))"
+  section: "clamp(4.75rem, 9vw, 8.5rem)"
   header: "4.5rem"
-  doc-measure: "46rem"
 components:
-  download-button:
+  primary-button:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.paper}"
-    typography: "{typography.label}"
-    rounded: "{rounded.none}"
-    padding: "0 1.25rem"
+    rounded: "{rounded.pill}"
+    padding: "0 1.45rem"
     height: "3.25rem"
-  download-button-hover:
-    backgroundColor: "{colors.dust}"
-  secondary-button:
-    backgroundColor: "{colors.paper}"
+  primary-button-hover:
+    backgroundColor: "{colors.signal}"
+  outline-button:
+    backgroundColor: "transparent"
     textColor: "{colors.ink}"
-    borderColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "0 1.25rem"
-    height: "2.75rem"
-  secondary-button-hover:
-    backgroundColor: "{colors.row-wash}"
-  text-link:
+    borderColor: "{colors.line-strong}"
+    rounded: "{rounded.pill}"
+  light-button:
+    backgroundColor: "{colors.lime}"
     textColor: "{colors.ink}"
-    typography: "{typography.label}"
-    rounded: "{rounded.none}"
-    padding: "0"
-  nav-link:
-    textColor: "{colors.ink}"
-    typography: "{typography.label}"
-    rounded: "{rounded.none}"
-    padding: "0.5rem 0.25rem"
-  pro-badge:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-    rounded: "{rounded.none}"
-  plan-card:
-    backgroundColor: "{colors.paper}"
-    borderColor: "{colors.hairline}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.pill}"
+  card:
+    backgroundColor: "{colors.surface}"
+    borderColor: "{colors.line}"
+    rounded: "{rounded.lg}"
     padding: "2rem"
-  plan-card-pro:
-    borderColor: "{colors.ink}"
-  screenshot-window:
-    backgroundColor: "{colors.paper}"
-    borderColor: "{colors.hairline}"
-    rounded: "{rounded.none}"
-  faq-row-hover:
-    backgroundColor: "{colors.row-wash}"
+  dark-card:
+    backgroundColor: "{colors.dark}"
+    textColor: "{colors.dark-ink}"
+    rounded: "{rounded.xl}"
+  code-window:
+    backgroundColor: "{colors.dark-2}"
+    borderColor: "rgba(244,246,235,.22)"
+    rounded: "{rounded.md}"
+  chip:
+    backgroundColor: "{colors.surface}"
+    borderColor: "{colors.line}"
+    textColor: "{colors.muted}"
+    rounded: "{rounded.pill}"
 ---
 
 # Design System: Chartwizard
 
 ## Overview
 
-**Creative North Star: "The Chart in One Ink"**
+**Creative North Star: "The Living Instrument"**
 
-The download page for Chartwizard, set on pure white paper: the codewizard.id system, with its paper taken from `#fcfcfb` to `#ffffff`. The name of the job sits large on the left: IDX Chart Automatic Setup. Under it, one paragraph in caption gray, then the download. On the right, a daily chart as the app drew it, with the double bottom it found, of ARNB, a fictitious ticker on an invented market, printed in soft black: rising candles hollow, falling candles solid. Under the hero, one day's scanner results drift past on a hairline strip.
+Chartwizard is a local-first charting instrument. The site should feel like the desk around it: warm paper, a deep
+green-black ink, a single signal green, and a chart that keeps moving. The first screen pairs a large editorial
+headline — *Chart. Scan. Backtest.* — with a dark app window whose candles draw themselves, a moving average settles, a
+double bottom traces in, and a scan line crosses the plot. The rest of the page alternates between warm paper sections
+and dark, rounded instrument panels, with real screenshots of the app on an invented market.
 
-Further down, screenshots of the real app, on the same invented market, sit in plain hairline frames, with one caption-gray line under them saying the data is fictitious. They are the only colour on the page, and they are the product, not decoration. Then the install steps, Free and Pro side by side, questions, and one more way to the download. The tutorials and the Pro activation guide use the same paper, the same left edge, and the same type.
-
-The palette is paper, ink, and gray. Corners stay square. Instrument Sans does every job except literal text you type or compare.
+The design is still the Codewizard family: Instrument Sans, restrained palettes, a visible left edge and a dislike of
+decoration for its own sake. It is warmer and more dimensional than codewizard.id, because a charting product benefits
+from a little contrast, a little depth and a living surface. Instrument Serif italic appears only as an editorial
+accent, never as body text.
 
 **Key Characteristics:**
 
-- Paper from the header to the footer, on every page; no second field colour
-- One filled shape: the download button
-- The hero chart redrawn in one ink; status and bias told by fill, outline and strike-through, not hue
-- The app's screenshots and icon keep their own colours
-- Square corners, hairline rules, one type family
-- codewizard.id's motion: lines rise out of masks, hairlines draw in from the left, rows wash, and a candlestick band closes the page
+- Warm paper (`#f6f3ea`), deep ink (`#11150f`), one signal green and a lime highlight
+- A dark "instrument" surface for the hero window, the open-core panel, MCP and the closer
+- Instrument Sans + Instrument Serif italic + system mono for literal data
+- Rounded cards and pills, hairline rules, soft layered shadows
+- Real app screenshots in dark frames, on fictitious data
+- Motion that explains the product: candles print, the tape drifts, hairlines draw, tabs crossfade
 - Indonesian at `/`, English at `/en/`; one template for both
 
 ## Colors
 
-Black, white, and the grays between them. Hue does not carry meaning anywhere in the interface.
-
 ### Primary
 
-There is no chromatic primary. Paper (`#ffffff`, `--color-paper`) is the field: pure white, a step whiter than codewizard.id. Ink (`#1a1a1a`, `--color-ink`) is the type, the chart, the download button and the Pro badge.
+**Signal green** (`#196b4f`) is the interface accent: eyebrows, links on hover, the focus ring, the italic word in the
+hero. **Lime** (`#b9f46b`) is the highlight on dark surfaces: the download arrow, the Pro badge, the live dot, the
+pattern line, the primary button in the closer.
+
+There is no blue-for-links rule. A link is ink with an underline; the underline goes to signal green on hover.
 
 ### Neutral
 
-- **Paper** (`#ffffff`, `--color-paper`): The whole page, including the hero, the plans, the closer and the guides. Also the text on ink.
-- **Ink** (`#1a1a1a`, `--color-ink`): Headings, body text, buttons, the candles and the pattern, the Pro badge, the Pro plan's border. Focus rings use `currentColor`.
-- **Caption** (`#4a4a4a`, `--color-secondary`): The hero paragraph, labels in the release row, captions under the screenshots, step bodies, the footer, the invalidation level on the chart.
-- **Dust** (`#2a2a2a`, `--color-dust`): The download button under the pointer.
-- **Faint** (`#b4b4b1`, `--color-faint`): Volume bars, the outline of a forming setup, the dash for a feature Free does not have.
-- **Hairline** (`#e6e6e4`, `--color-rule`): Rules over section heads, between rows, around the chart card, screenshots and plans, and above the footer.
-- **Row wash** (`#f3f3f1`, `--color-hover`): A question row or secondary button under the pointer; the background of code and of the warning notes.
-- **Selection** (`#e8e8e6`, `--color-select`): Text selection.
+- **Paper** (`#f6f3ea`): the page field.
+- **Paper 2** (`#eee9dc`): the soft data section and small washes.
+- **Surface** (`#fffdf7`): cards, code panels on light ground, screenshot frames.
+- **Ink** (`#11150f`): headings, body, primary buttons, dark sections.
+- **Ink 2** (`#2d342a`): long-form text and table rows.
+- **Muted** (`#5f6558`): explanations, captions, labels.
+- **Line** (`#d8d3c4`): hairlines, card borders, table rules.
+- **Dark** (`#0a0f0c`): the hero window, open-core, MCP and the closer.
+- **Dark 2** (`#101711`): code windows inside dark sections.
+- **Dark muted** (`#a8b0a2`): secondary text on dark.
+- **Dark ink** (`#f4f6eb`): text on dark.
 
-### Named Rules
+### Semantic
 
-**The Monochrome Rule.** Do not introduce a hue in the interface. Gray is the only secondary tone. A link is underlined, not recoloured. The rule covers the UI around the content: the app's screenshots (`images/app-*.webp`), the pictures in the guides (`images/lynk-receipt.png`, `images/settings-licence.png`) and the app icon (`assets/logo.svg`) are the product as it really looks, and are shown as they are. Do not tint, desaturate or recolour them. The browser tab and link previews carry the studio's mark instead: `favicon.ico`, `assets/favicon.svg`, `assets/favicon-32.png` and `apple-touch-icon.png` are the Codewizard icon in ink on paper, and `assets/og.png` (1200×630, built from `_brand/og.html`) sets “Chartwizard”, the tagline and “by Codewizard Studio” beside the Codewizard emblem (`assets/codewizard.svg`). The app icon stays in the header.
+- **Coral** (`#d95d46`): falling candles, invalidation levels, bearish markers.
+- **Gold** (`#d2a33a`): forming states, neutral markers.
 
-Where the app uses colour to mean something, the page uses fill instead:
-
-| Meaning | In the app | On this page |
-|---|---|---|
-| Rising / falling candle | green / red | hollow / solid ink |
-| Bullish / bearish setup | green / red dot | hollow / solid square |
-| Forming | amber | faint outline, caption text |
-| Confirmed | blue | ink outline |
-| Breakout | green | solid ink, paper text |
-| Failed | gray | caption text, struck through |
-| Pro | amber | ink badge, paper text |
+Status and bias never rely on colour alone: the app screenshot carries its own labels, and the illustrated chart uses
+fill, outline, and text as well as hue.
 
 ## Typography
 
-**Display Font:** Instrument Sans (Segoe UI, sans-serif), self-hosted at `assets/fonts/instrument-sans-latin.woff2` under the SIL Open Font License (`assets/fonts/OFL.txt`) and preloaded by the layout.
-**Body Font:** Instrument Sans
-**Code Font:** the system monospace (`--font-code`), only for literal text: the installer's file name, commands, paths and the SHA-256.
+**Display and body:** Instrument Sans, self-hosted at `assets/fonts/instrument-sans-latin.woff2` under the SIL Open Font
+License. Weights 400 and 600.
+**Editorial accent:** Instrument Serif italic, self-hosted at `assets/fonts/instrument-serif-italic-latin.woff2`.
+**Code:** the system monospace, only for literal data: tickers, prices, commands, hashes, labels.
 
-**Character:** One modern grotesque, weights 400 and 600. The hero line is large and tightly tracked. Section heads are smaller and still tight. Body copy is caption gray where it explains and ink where it instructs. Numbers that line up (prices in the chart, the release row, the scanner date) use tabular figures.
+**Character:** a modern grotesque with tight display tracking, a warm italic serif for one word, and a monospace label
+that reads like an instrument panel. The hero is large and editorial; section heads are smaller and still tight; body
+copy is generously spaced and never wider than about 44rem.
 
 ### Hierarchy
 
-- **Headline** (600, `clamp(2.2rem, 6vw, 3.6rem)`, line-height 0.96): The hero line and the title of each guide.
-- **Title** (600, `clamp(1.8rem, 3vw, 2.4rem)`, line-height 1.12): Section heads on the download page, the closer's “Chartwizard”.
-- **Lead** (600, `clamp(1.2rem, 2vw, 1.45rem)`): Feature titles in the tour, platform heads in the install section, plan names, the second-level heads in the guides.
-- **Body** (400, `1.0625rem`, line-height 1.55): Paragraphs; the guides open up to line-height 1.7.
-- **Label** (400, `0.875rem`): Nav, buttons, chart legend, plan rows, notes, the footer.
-- **Small** (400, `0.75rem`): Release-row labels, status pills, the scanner strip's head, the window bar.
+- **Display** (600, `clamp(3.2rem, 6.6vw, 6.4rem)`, line-height 0.82, tracking -0.065em): the hero.
+- **Headline** (600, `clamp(2.3rem, 5vw, 4.2rem)`, line-height 0.98): section heads and the closer.
+- **Editorial** (Instrument Serif italic): one accent word in the hero and one in the OG image.
+- **Lead** (400, `clamp(1.05rem, 1.4vw, 1.22rem)`, line-height 1.65): section intros.
+- **Body** (400, 1.0625rem, line-height 1.6): paragraphs; 1.7–1.75 in the guides.
+- **Mono label** (500, 0.68rem, letter-spacing 0.1em, uppercase): eyebrows, release labels, chart tags.
 
 ### Named Rules
 
-**The One Face Rule.** Do not add a serif or a monospace costume. Monospace appears only where the reader types or compares the text character by character.
+**The One Accent Rule.** Signal green is the interface accent. Lime is the highlight on dark surfaces. Do not add a
+second decorative hue; coral and gold belong to the market data and the chart.
+
+**The Serif Accent Rule.** Instrument Serif appears in italic, as one word or one line. It never becomes body copy, a
+button label or a data label.
 
 ## Layout
 
-Every page uses one left edge: `--space-gutter`, which is `--space-sheet-x` on a narrow screen and the inset that keeps a 76rem measure centred on a wide one. The header, the hero copy, each section and each guide start on it.
+Every page uses one left edge: `--gutter`, which is `--space-sheet-x` on a narrow screen and the inset that keeps an
+84rem measure centred on a wide one. The header, hero copy, sections, guides and footer start on it.
 
-The download page, top to bottom: header; hero (copy left, chart card right from 1081px, stacked below); the scanner strip across the full width; Features; How to install (Windows, then macOS, three steps each); Free and Pro; Questions; the closer; the footer. Each section head sits under a hairline, padded by `--space-section`.
+The download page, top to bottom: header; hero (copy left, living chart right from 980px, stacked below); scanner tape;
+trust marquee; tour; open source; pricing and comparison; partner offering (Arthara Live and the direct Arthara API);
+data and providers; MCP; install; FAQ; closer; footer. Each section sits under a hairline and is padded by
+`--section-y`.
 
-The guides are one column, `--measure-doc` (46rem) wide, on the same left edge. Second-level heads sit under a hairline.
+Dark sections are rounded panels: `width: min(100% - 1.5rem, 90rem)`, `border-radius: var(--radius-xl)`, a 1.5rem
+margin around them. They are not full-bleed colour fields.
 
-At 640px and below the nav moves to its own row under the wordmark, buttons in the hero, plans and closer go full width, the release row folds to two columns, and the pattern card drops under the chart instead of overlapping it. Nothing scrolls sideways at 375px except a wide table in a guide, inside its own box.
+At 980px the hero stacks, the nav moves into the mobile menu, the tour and partner card become one column. At 720px
+buttons go full width, the release row folds to two columns, price cards stack, the data flow becomes vertical and the
+provider grid becomes one column. Nothing scrolls sideways at 375px.
 
 ## Elevation & Depth
 
-No drop shadows. Cards, windows and buttons do not lift. The only depth is the frosted header once the page scrolls.
+Soft layered shadows, not heavy drop shadows. Cards sit a few millimetres above the paper (`--shadow-sm`), screenshot
+frames and the hero window a little more (`--shadow-md`, `--shadow-dark`). Dark panels do not float; they are inset
+fields with a large radius.
 
 ### Shadow Vocabulary
 
-None.
+- `--shadow-sm`: cards, provider tiles, compare table.
+- `--shadow-md`: screenshot frames, floating cards.
+- `--shadow-lg`: the Pro price card.
+- `--shadow-dark`: the hero app window and code windows.
 
 ### Named Rules
 
-**The Flat Row Rule.** Hover washes the row. It does not raise it. Question rows and secondary buttons take the row wash; the download button goes from ink to dust.
+**The Instrument Panel Rule.** Dark surfaces hold the product: the hero window, open source, MCP and the closer. The
+rest of the page is paper. Do not put a dark panel behind every other section.
+
+**The Soft Lift Rule.** Hover raises a card by 2–3px and deepens its shadow; it never scales the card or rotates the
+content.
 
 ## Shapes
 
-`--radius-none` is `0`. Buttons, badges, status pills, step numbers, the language switch, the chart card, plans, screenshot frames and focus rings are square. The only curves are the chart's pattern points and the corners of the app icon, which is content.
+Cards use 18–28px radii; the big dark sections use 44px; buttons and chips are pills. The app screenshot itself keeps
+its own square-ish window corners inside a rounded frame. The only other curves are the chart's pattern points, the
+live dot and the rings behind the hero window.
 
 ## Components
 
 ### Buttons
 
-- **Download** (`.btn-primary`): The one filled shape. Ink with paper text, square, at least 3.25rem tall in the hero and the closer, with a download arrow. Hover goes to dust; pressed fades to opacity 0.65. The Windows button points at the newest installer from `_data/release.json`; never edit that link by hand.
-- **Secondary** (`.btn-secondary`): Ink outline on paper: Download for Mac, the guide, the Free plan's download, the yearly Pro link. Hover washes.
-- **Text link** (`.garis`): Ink with a 1px underline that leaves to the right and returns from the left on hover. Used for “All versions”, “Check the SHA-256”, the activation link under Pro and the footer links. The footer's studio credit, “Made by Codewizard Studio”, links to codewizard.id with the Codewizard icon (`assets/codewizard-icon.svg`) at 16px beside it; the underline sits under the words only. Links inside the guides are plain underlines.
-- **Focus:** 2px `currentColor` outline, 3px offset.
+- **Primary** (`.btn-primary`): ink with paper text, 3.25rem tall in the hero, pill, with a lime download arrow. Hover
+  goes to signal green and lifts 1px. The Windows button points at the newest installer from `_data/release.json`;
+  never edit that link by hand.
+- **Outline** (`.btn-outline`): ink outline on paper. Hover fills the surface.
+- **Light** (`.btn-light`): lime with ink text, used on dark surfaces.
+- **Ghost light** (`.btn-ghost-light`): transparent with a dark hairline, used for the Mac button on dark.
+- **Text link** (`.text-link`): ink with a 1px underline that leaves to the right and returns from the left on hover.
+  On dark, paper text and a lime hover.
 
 ### Navigation
 
-Logo and wordmark, then Download, Guide and Activate Pro. Each nav link is at least 2.75rem tall; hover draws a 1px underline from the left, and the current page keeps it. The language switch on the right is two square cells: the current language in ink with paper text, the other a link that washes on hover. The header is sticky; once the page scrolls it gains `rgb(255 255 255 / 0.82)`, a 14px backdrop blur and a hairline. Without JavaScript it has them from the start.
+Logo and wordmark, then Fitur, Open source, Harga, Panduan and Aktivasi Pro. Each nav link is at least 2.75rem tall;
+hover draws a 1px underline from the left, and the current page keeps it. The header is sticky and transparent at the
+top; after 10px it gains a frosted paper background, a hairline and a soft shadow. The download pill and the language
+switch sit on the right. Below 980px the nav collapses into a `<details>` menu; the language switch stays visible.
 
-### Hero chart card
+### Hero
 
-`_includes/hero-chart.svg`: ARNB (fictitious), daily, with the double bottom Chartwizard found, generated from the invented market the screenshots show. The card is paper in a hairline frame. The legend shows the symbol, name, OHLC and change in ink and caption gray. The pattern line is 2.4px ink; its three points are paper circles with an ink ring; the neckline is a dashed ink line; invalidation is a dotted caption-gray line; the last price is an ink tag with paper figures. Volume is faint. The pattern card overlaps the chart's lower edge on a wide screen, outlined in ink, and sits under the chart on a phone.
+A large three-line headline: *Chart. Scan.* / *Backtest.* in serif italic / *Semua di PC-mu.* The first line is
+nowrap on desktop and wraps only when it must. The lead is capped at 38rem. The download buttons, the guide link, three
+proof points and a four-column release row follow. The right side is an app window: a dark instrument panel with the
+live chart illustration, an in-chart pattern card (double bottom, target, invalidation, score), a fictitious-data label,
+and one floating scanner card above the window. The chart is generated in `assets/site.js`; the candles print, the
+pattern traces, the last price pulses and a scan line sweeps. Reduced motion draws one still frame.
 
-On load the candles print from the left, the pattern traces, its points pop, the levels fade in, then the pattern card rises. All of it is CSS, and all of it is off for reduced motion.
+### Scanner tape
 
-This card stays a real capture of what the app found, on fictitious data: its legend, pattern card and alt text describe it, so the abstract band below does not replace it. Never swap in a real ticker's chart.
+One day's setups from `_data/scanner_sample.yml` between two hairlines, scrolling left in 72s and pausing under the
+pointer. Each item: code in ink, a bias dot, the pattern name, and a status pill. The label says the data is fictitious.
+Reduced motion turns it into a scrollable static row.
 
-### Chart band
+### Trust marquee
 
-`assets/chart.js`, ported from codewizard.id, draws a canvas (`.grafik`) across the top of the closer, on the same left edge as everything else. When the closer scrolls in, dust gathers into candlesticks, then a seven-candle moving average draws out from the left. Rising candles are hollow and falling candles solid, so one ink is enough. The tape then slides left and new candles enter on the right. Every few seconds a scan line sweeps across; where a candle is the low or high of the five on each side, it leaves corner brackets around five candles and a small square at the turn, then fades. A mouse anywhere over the closer draws a dashed crosshair that snaps to a candle. The data is a seeded random walk: no prices, no axis labels, nothing that reads as a capture of the app. It pauses off-screen and when the tab is hidden; reduced motion draws one still, assembled frame. Without JavaScript the canvas is hidden.
+A dark ink strip after the hero with six product facts, drifting slowly and pausing under the pointer. Reduced motion
+wraps the facts into a static centred row.
 
-### Scanner strip
+### Product tour
 
-One day's setups on the fictitious market from `_data/scanner_sample.yml` (the label says "fictitious data"), between two hairlines, scrolling left in 70s and pausing under the pointer. Each item: code in ink, a bias square (hollow bullish, solid bearish), the pattern name in caption gray, and a status pill.
+Five tabs (Chart, Scanner, Screener, Sektor, Paper), each showing a real 1440×900 screenshot in a rounded dark frame,
+with a short title, body and tag list. Tabs are text pills; the selected one is ink with paper text. Arrow keys, Home
+and End move between them. Without JavaScript the tabs hide and all five panels show one after another.
 
-### Feature tour
+### Open source
 
-Four tabs (Chart, Scanner, Screener, Sectors), each showing a screenshot of the real app on the fictitious market at 1440×900 in a hairline window frame with a thin title bar, and one `.sample-note` line under the four saying so. Tabs are text; the selected one is ink, semibold and underlined. Arrow keys, Home and End move between them. Without JavaScript the tabs hide and all four screenshots show one after another. Pro features carry the ink Pro badge.
+A dark rounded panel: the headline "Open source core, plus proprietary add-ons."; a code window with the four build
+commands; chips for Apache-2.0, GitHub, the Add-on SDK and proprietary add-ons; and two lists, **Community · open
+source** and **Pro Research · proprietary add-on**. The lists are the honest boundary, not a marketing table, framed
+in the Odoo-like open-core model: a free open-source core with paid proprietary add-ons on top. A note links to the
+trademark policy.
 
-### Install steps
+### Pricing
 
-Two platforms, three steps each, on one hairline rail. The step number is a square: outlined in ink, or filled in ink for a step that warns (SmartScreen, Gatekeeper). A warning's note sits on the row wash with a 2px ink rule on the left. The text of these steps lives in `_data/i18n.yml` and is not changed for design.
+Free and Pro side by side. Free is a paper card with the Apache-2.0 status, a Rp0 price and the core list. Pro is a dark
+card with a green glow, monthly and yearly prices stacked, the Pro list, two Lynk.id buttons and the activation link.
+Both cards stretch to the same height; the Free CTA sits after its list rather than at the very bottom. A comparison
+table follows, with a check or a dash in each column. The footnote says Pro pays for analysis, not data, and that one
+licence covers two computers.
 
-### Plans
+### Partner offering
 
-Free and Pro side by side, one column on a phone. Free has a hairline border; Pro has an ink border and the Pro badge as its name. Each row is a hairline-separated line with an ink check, or a faint dash where Free does not have the feature. Pro's buttons go to the two Lynk.id products; the note under them links to the activation guide. Prices are not printed on this page.
+A two-sided card between pricing and data. The left side is dark: the **Arthara Live** add-on, its partner badge, the
+Rp250.000/month price paid to Arthara (payment-method fee extra), three concrete features and a link to the Arthara API
+page. The right side is paper: the direct Arthara API price list — Sandbox (free, 100 requests), Investor Rp149.000,
+Analyst Rp499.000, Quant Rp1.490.000 with live stream, Desk Rp2.999.000 and Enterprise custom — with a note that live
+stream starts on Quant, that 3/6/12-month terms exist, and a link to arthara.id/api. A small disclaimer says Arthara is a
+partner service and that Chartwizard does not sell Arthara data. The section exists so the partner add-on and the
+bring-your-own-key API are both visible offers, not a footnote inside a provider card.
 
-### Questions
+### Data and providers
 
-The heading holds the left column on a wide screen. Each question is a `<details>` row between hairlines, with a square-cornered chevron that turns when open. The row wash grows from the left under the pointer. The SHA-256 check is the last row, with the hash and the PowerShell command in the code face. A link to `#verify` opens it.
+A horizontal flow diagram (Provider → Local SQLite → Chartwizard → AI agent) with a dot-grid field, a slow sheen,
+connector lines drawn as flat ECG traces with a glowing heartbeat pulse traveling along each line, and a sequential
+ring/glow that wakes each node in turn. It is followed by six provider cards: EODHD, Yahoo Finance, Arthara, Invezgo,
+Arthara Live and Local live feed; Arthara and Arthara Live carry links to the API pricing and to the partner offering.
+A green note says nothing is sent to a Chartwizard server. On mobile the flow becomes vertical with the heartbeat
+traces rotated; reduced motion leaves static ECG lines.
+
+### MCP
+
+A dark rounded panel with copy on the left, the exact `claude mcp add` shape in a code window on the right, and a row of
+tool chips. The copy is explicit that MCP is off by default, lives only while the app is open, and that core tools are
+free while backtest and strategy need Pro.
+
+### Install
+
+Two cards, Windows and macOS, three steps each. The step number is a circle: outlined for a normal step, ink-filled with
+a lime number for a warning (SmartScreen, Gatekeeper). A warning's note sits on paper-2 with a lime left rule. Below,
+the SHA-256 card on dark and the Linux headless card on paper.
+
+### FAQ
+
+A sticky heading on the left, native `<details>` rows on the right, between hairlines. The plus turns into a lime cross
+when open. The answers are long-form and link to the source, the boundary and the guides.
 
 ### Guides
 
-`TUTORIALS-ID.md`, `TUTORIALS.md` and `ACTIVATE-PRO.md` stay plain Markdown, so GitHub shows them too; `_config.yml` gives them the `doc` layout, their language and the link to the other language. On the site the title is a headline, second-level heads sit under a hairline, tables have hairline rows with an ink rule under the head, and pictures sit in a hairline frame at their own size. Code is on the row wash.
+`TUTORIALS-ID.md`, `TUTORIALS.md` and `ACTIVATE-PRO.md` stay plain Markdown, so GitHub shows them too; `_config.yml`
+gives them the `doc` layout, their language, title and the link to the other language. The page is a 48rem reading
+column with a sticky auto-generated table of contents on the right, a back link and a help block. Headings sit under
+hairlines, tables have hairline rows with an ink rule under the head, and pictures sit in a hairline frame at their own
+size. The TOC is generated by `assets/site.js` from the h2/h3s; without JavaScript the article still reads.
 
 ### Motion
 
-One entrance, one reveal, and the band, as on codewizard.id.
+- **Entrance.** The headline lines rise out of their masks; the lead, buttons, proof and release row fade up; the app
+  window rises while its candles print; the scanner card floats; the tape starts drifting.
+- **Reveal.** Each block below the fold arrives once as it scrolls in, staggered by its siblings. Hairlines are already
+  in place; the content is what moves.
+- **Hover.** Links share one underline that leaves to the right and returns from the left. Cards lift 2–3px. Tabs fill.
+- **Charts.** The hero canvas draws, pulses the last price and sweeps a scan line. The closer band slides a candlestick
+  tape with a moving average. Both pause off-screen and when the tab is hidden.
 
-- **Entrance.** On load the header fades in and the hero line rises out of its own mask (`.masuk`). The paragraph, the buttons, the release row and the links follow, each fading up from 0.75rem over about 0.7s. The chart card rises with them while its candles print, the pattern traces, its points pop, the levels fade in and the pattern card arrives. The scanner strip fades in last, then drifts.
-- **Reveal.** Further down, each block arrives once as it scrolls in: section heads, the tour, each install platform, the plans, the questions and the closer. The hairline over a head draws in from the left; then the words follow, and the steps, plan rows and questions come in one after another, about 60ms apart. A block already on screen at load is left alone. The reveal is driven by a small script (`.siap`, then `.tampak`), so nothing is hidden when it does not run.
-- **Hover.** Links share one underline that leaves to the right and returns from the left (`.garis`). Nav links draw their underline from the left. A question row washes in from the left under the pointer and recedes to the right. Tour panels fade in when switched.
-- **Band.** See Chart band.
-
-`prefers-reduced-motion` turns all of it off: no entrance, no reveal, no wipe, the band as one still frame, and the scanner strip stopped as a scrollable row.
+`prefers-reduced-motion` turns all of it off: no entrance, no reveal, no drift, no scan line; the charts are drawn once
+as still frames and the tape becomes a scrollable row.
 
 ## Do's and Don'ts
 
 ### Do:
 
 - **Do** add strings to both `id` and `en` in `_data/i18n.yml`, never to the template.
-- **Do** show new app screenshots as they are, in the same hairline window frame.
-- **Do** tell a state by fill, outline or strike-through when the app tells it by colour.
+- **Do** show new app screenshots as they are, in the same dark frame, on fictitious data.
+- **Do** tell a state by fill, outline, label or strike-through when the app tells it by colour.
 - **Do** keep every page on the one left edge, from header to footer.
 - **Do** check both `/` and `/en/` at 375px after a layout change.
+- **Do** keep the free/pro boundary accurate: daily and weekly Scanner, Screener, Sectors, broker flow, paper trading
+  and CSV are free.
 
 ### Don't:
 
-- **Don't** add a colour accent, a gradient fill, a glow or a drop shadow to the interface.
+- **Don't** add a second decorative hue, a gradient wash behind every section, or a glow on paper cards.
 - **Don't** recolour, tint or crop the screenshots or the app icon to fit the palette.
-- **Don't** add a second filled button; the download is the only one.
-- **Don't** put a second field colour behind a section.
+- **Don't** use Instrument Serif for body copy or interface labels.
+- **Don't** put a dark panel behind every section; dark is for the instrument surfaces.
 - **Don't** change download links, release data, prices, or the Lynk.id and activation instructions for a design change.
 - **Don't** invent features, screenshots or numbers the app does not have.

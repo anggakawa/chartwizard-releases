@@ -1,5 +1,6 @@
 {%- assign lang = page.lang | default: 'id' -%}
 {%- assign t = site.data.i18n[lang] -%}
+{%- assign r = site.data.release -%}
 <!doctype html>
 <html lang="{{ lang }}">
 <head>
@@ -7,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title }} · {% endif %}Chartwizard</title>
   <meta name="description" content="{{ t.description }}">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f6f3ea">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="48x48">
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
@@ -15,6 +16,9 @@
   <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
   {%- capture share_title %}{% if page.title %}{{ page.title }} · {% endif %}Chartwizard{% endcapture %}
   <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {%- if page.alt_url %}
+  <link rel="alternate" hreflang="{% if lang == 'id' %}en{% else %}id{% endif %}" href="{{ page.alt_url | absolute_url }}">
+  {%- endif %}
   <meta property="og:site_name" content="Chartwizard">
   <meta property="og:title" content="{{ share_title }}">
   <meta property="og:description" content="{{ t.description }}">
@@ -30,60 +34,118 @@
   <meta name="twitter:description" content="{{ t.description }}">
   <meta name="twitter:image" content="{{ '/assets/og.png' | absolute_url }}">
   <link rel="preload" href="{{ '/assets/fonts/instrument-sans-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/instrument-serif-italic-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
   <script>document.documentElement.classList.add("js");</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Chartwizard",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Windows 10, Windows 11, macOS Apple Silicon",
+    "softwareVersion": "{{ r.version }}",
+    "license": "https://github.com/anggakawa/chartwizard/blob/main/LICENSE",
+    "url": "{{ '/' | absolute_url }}",
+    "downloadUrl": "{{ r.url }}",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IDR" },
+    "sameAs": ["https://github.com/anggakawa/chartwizard"]
+  }
+  </script>
 </head>
-<body>
-  <header class="site-header" id="site-header">
-    <div class="wrap header-row">
-      <a class="brand" href="{{ t.home_url | relative_url }}">
-        <img src="{{ '/assets/logo.svg' | relative_url }}" alt="" width="26" height="26">
-        <span>Chartwizard</span>
+<body class="{% if page.nav == 'guide' or page.nav == 'activate' %}page-doc{% else %}page-home{% endif %}">
+  <a class="skip-link" href="#main">{{ t.skip_link }}</a>
+  <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ t.home_url | relative_url }}" aria-label="Chartwizard">
+        <img src="{{ '/assets/logo.svg' | relative_url }}" alt="" width="32" height="32">
+        <span class="brand-word">Chartwizard</span>
       </a>
+
       <nav class="site-nav" aria-label="Chartwizard">
-        <a href="{{ t.home_url | relative_url }}#download"{% if page.nav == 'download' %} aria-current="page"{% endif %}>{{ t.nav_download }}</a>
+        <a href="{{ t.home_url | relative_url }}#features">{{ t.nav_features }}</a>
+        <a href="{{ t.home_url | relative_url }}#open-source">{{ t.nav_source }}</a>
+        <a href="{{ t.home_url | relative_url }}#pricing">{{ t.nav_pricing }}</a>
         <a href="{{ t.guide_url | relative_url }}"{% if page.nav == 'guide' %} aria-current="page"{% endif %}>{{ t.nav_guide }}</a>
         <a href="{{ t.activate_url | relative_url }}"{% if page.nav == 'activate' %} aria-current="page"{% endif %}>{{ t.nav_activate }}</a>
       </nav>
-      {%- if page.alt_url %}
-      <div class="lang-switch">
-        <span>{{ lang | upcase }}</span>
-        <a href="{{ page.alt_url | relative_url }}" title="{{ t.switch_title }}" hreflang="{% if lang == 'id' %}en{% else %}id{% endif %}">{{ t.switch_label }}</a>
+
+      <div class="header-actions">
+        <a class="header-download" href="{{ t.home_url | relative_url }}#download" aria-label="{{ t.nav_download }}">
+          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span>{{ t.nav_download }}</span>
+        </a>
+        {%- if page.alt_url %}
+        <div class="lang-switch" role="group" aria-label="{{ t.language_label }}">
+          <span aria-current="true">{{ lang | upcase }}</span>
+          <a href="{{ page.alt_url | relative_url }}" title="{{ t.switch_title }}" hreflang="{% if lang == 'id' %}en{% else %}id{% endif %}">{{ t.switch_label }}</a>
+        </div>
+        {%- endif %}
+        <details class="mobile-menu">
+          <summary aria-label="{{ t.nav_menu }}"><span></span><span></span><span></span></summary>
+          <nav aria-label="{{ t.nav_menu }}">
+            <a href="{{ t.home_url | relative_url }}#features">{{ t.nav_features }}</a>
+            <a href="{{ t.home_url | relative_url }}#open-source">{{ t.nav_source }}</a>
+            <a href="{{ t.home_url | relative_url }}#pricing">{{ t.nav_pricing }}</a>
+            <a href="{{ t.guide_url | relative_url }}">{{ t.nav_guide }}</a>
+            <a href="{{ t.activate_url | relative_url }}">{{ t.nav_activate }}</a>
+            <a class="btn btn-primary" href="{{ t.home_url | relative_url }}#download">{{ t.nav_download }}</a>
+          </nav>
+        </details>
       </div>
-      {%- endif %}
     </div>
   </header>
 
-  <main>
+  <main id="main">
 {{ content }}
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-row">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="{{ t.home_url | relative_url }}">
+          <img src="{{ '/assets/logo.svg' | relative_url }}" alt="" width="36" height="36">
+          <span class="brand-word">Chartwizard</span>
+        </a>
+        <p>{{ t.description }}</p>
+        <a class="footer-source" href="{{ t.source_url }}">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2.2c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+          {{ t.footer_source }}
+        </a>
+      </div>
+      <div class="footer-col">
+        <h2>{{ t.footer_product }}</h2>
+        <a href="{{ t.home_url | relative_url }}#download">{{ t.nav_download }}</a>
+        <a href="{{ t.home_url | relative_url }}#features">{{ t.nav_features }}</a>
+        <a href="{{ t.home_url | relative_url }}#pricing">{{ t.nav_pricing }}</a>
+        <a href="{{ t.guide_url | relative_url }}">{{ t.footer_guide }}</a>
+        <a href="{{ t.activate_url | relative_url }}">{{ t.footer_activate }}</a>
+      </div>
+      <div class="footer-col">
+        <h2>{{ t.footer_open }}</h2>
+        <a href="{{ t.source_url }}">{{ t.footer_source }}</a>
+        <a href="{{ t.license_url }}">{{ t.footer_license }}</a>
+        <a href="{{ t.boundary_url }}">{{ t.footer_boundary }}</a>
+        <a href="{{ t.addons_url }}">{{ t.open_source.link_addons }}</a>
+        <a href="{{ t.trademark_url }}">{{ t.footer_trademark }}</a>
+      </div>
+      <div class="footer-col">
+        <h2>{{ t.footer_data }}</h2>
+        <a href="{{ t.releases_url }}">{{ t.footer_releases }}</a>
+        <a href="{{ t.home_url | relative_url }}#arthara">{{ t.footer_arthara }}</a>
+        <a href="{{ t.home_url | relative_url }}#data">{{ t.footer_data_section }}</a>
+        <a href="{{ t.home_url | relative_url }}#faq">{{ t.faq.title }}</a>
+        <span>{{ t.footer_analysis_note }}</span>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
       <p>{{ t.footer_disclaimer }}</p>
-      <p><a class="garis" href="https://github.com/anggakawa/chartwizard-releases/releases">{{ t.footer_github }}</a></p>
-      <p><a class="maker" href="https://codewizard.id/"><img src="{{ '/assets/codewizard-icon.svg' | relative_url }}" alt="" width="16" height="16"><span class="garis">{{ t.footer_maker }}</span></a></p>
+      <p>© {{ 'now' | date: '%Y' }} Chartwizard · <a class="maker" href="{{ t.studio_url }}"><img src="{{ '/assets/codewizard-icon.svg' | relative_url }}" alt="" width="15" height="15">{{ t.footer_maker }}</a></p>
     </div>
   </footer>
 
-  <script>
-    // The header gains frosted paper and a hairline once the page scrolls. Without this script it always has them.
-    (function () {
-      var header = document.getElementById('site-header');
-      if (!header) return;
-      var ticking = false;
-      function update() {
-        ticking = false;
-        header.classList.toggle('scrolled', window.scrollY > 8);
-      }
-      window.addEventListener('scroll', function () {
-        if (!ticking) {
-          ticking = true;
-          window.requestAnimationFrame(update);
-        }
-      }, { passive: true });
-      update();
-    })();
-  </script>
+  <script src="{{ '/assets/site.js' | relative_url }}" defer></script>
 </body>
 </html>
