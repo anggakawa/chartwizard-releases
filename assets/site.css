@@ -70,7 +70,7 @@
   --space-9: 3rem;
   --space-10: 4rem;
   --space-11: 5rem;
-  --gutter: max(clamp(1.25rem, 4vw, 3.5rem), calc((100vw - 78rem) / 2));
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --section-y: clamp(4.75rem, 9vw, 8.5rem);
   --header-h: 4.5rem;
 
@@ -280,6 +280,7 @@ pre {
   align-items: center;
   gap: 0.6rem;
   flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 .brand img {
@@ -305,6 +306,7 @@ pre {
   padding: 0.45rem 0.1rem;
   font-size: 0.875rem;
   color: var(--muted);
+  white-space: nowrap;
   transition: color var(--duration-fast);
 }
 

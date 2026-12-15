@@ -75,7 +75,7 @@ spacing:
   "9": "3rem"
   "10": "4rem"
   "11": "5rem"
-  gutter: "max(clamp(1.25rem, 4vw, 3.5rem), calc((100vw - 78rem) / 2))"
+  gutter: "clamp(1.25rem, 4vw, 3.5rem)"
   section: "clamp(4.75rem, 9vw, 8.5rem)"
   header: "4.5rem"
 components:
@@ -205,8 +205,10 @@ button label or a data label.
 
 ## Layout
 
-Every page uses one left edge: `--gutter`, which is `--space-sheet-x` on a narrow screen and the inset that keeps an
-84rem measure centred on a wide one. The header, hero copy, sections, guides and footer start on it.
+Every page sits in a centred 84rem shell (`.wrap`) with `--gutter` padding, which is `clamp(1.25rem, 4vw, 3.5rem)`.
+The header, hero copy, sections, guides and footer share that inner edge on wide screens, and keep a 1.25rem edge on a
+phone. The shell never shrinks on ultrawide displays: the content keeps 77rem of usable width instead of squeezing
+between two growing gutters.
 
 The download page, top to bottom: header; hero (copy left, living chart right from 980px, stacked below); scanner tape;
 trust marquee; tour; open source; pricing and comparison; partner offering (Arthara Live and the direct Arthara API);
