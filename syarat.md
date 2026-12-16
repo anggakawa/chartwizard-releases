@@ -34,9 +34,13 @@ intraday. Yang kamu beli adalah lisensi software digital; tidak ada barang fisik
 
 ## Pembayaran dan pengiriman
 
-Pembayaran diproses oleh Lynk.id. Setelah pembayaran berhasil, kamu menerima struk berisi Order ID lewat email. Masukkan
-email dan Order ID itu di **Settings → Pro Research** untuk mengaktifkan lisensi. Langkah lengkapnya ada di
-[panduan aktivasi](/ACTIVATE-PRO.html).
+Pembayaran diproses oleh Lynk.id atau, untuk QRIS, oleh Sumopod. Setelah pembayaran berhasil, kamu menerima struk berisi
+Order ID lewat email.
+
+- **Lynk.id:** masukkan email pembayaran dan Order ID di **Settings → Pro Research** untuk mengaktifkan lisensi.
+- **QRIS:** masuk di **Settings → Account** dengan email yang kamu verifikasi saat checkout. Pro Research aktif di akun itu.
+
+Langkah lengkapnya ada di [panduan aktivasi](/ACTIVATE-PRO.html).
 
 ## Kebijakan refund
 {: #refund}
@@ -98,8 +102,13 @@ scanner. You buy a digital software licence; nothing is shipped.
 
 ### Payment and delivery
 
-Lynk.id processes the payment. After you pay, you get a receipt with an Order ID by email. Enter that email and Order ID
-in **Settings → Pro Research** to activate the licence. The [activation guide](/ACTIVATE-PRO.html#english) has every step.
+Lynk.id processes the payment or, for QRIS, Sumopod does. After you pay, you get a receipt with an Order ID by email.
+
+- **Lynk.id:** enter the email you paid with and the Order ID in **Settings → Pro Research** to activate the licence.
+- **QRIS:** sign in under **Settings → Account** with the email you verified at checkout. Pro Research is active on that
+  account.
+
+The [activation guide](/ACTIVATE-PRO.html#english) has every step.
 
 ### Refund policy
 {: #refunds}

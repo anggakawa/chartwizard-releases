@@ -10,7 +10,7 @@ Chartwizard dibuat oleh [Codewizard](https://codewizard.id/), studio produk inde
 - [Home (English)](https://chart.codewizard.id/en/): features, open source vs Pro, pricing, data providers, MCP, install, and FAQ.
 - [Panduan Chartwizard](https://chart.codewizard.id/TUTORIALS-ID.html): panduan pemakaian lengkap dalam Bahasa Indonesia.
 - [Chartwizard tutorials](https://chart.codewizard.id/TUTORIALS.html): complete walkthrough in English.
-- [Cara mengaktifkan Pro](https://chart.codewizard.id/ACTIVATE-PRO.html): aktivasi lisensi lewat QRIS di aplikasi atau Lynk.id.
+- [Cara mengaktifkan Pro](https://chart.codewizard.id/ACTIVATE-PRO.html): aktivasi lisensi yang dibeli lewat QRIS (di website atau aplikasi) atau Lynk.id.
 - [Syarat layanan dan refund](https://chart.codewizard.id/syarat/): ketentuan lisensi, pembayaran, dan refund.
 - [Kebijakan privasi](https://chart.codewizard.id/privasi/): data yang tetap di PC dan data yang disimpan saat membeli Pro.
 - [Kontak](https://chart.codewizard.id/kontak/): dukungan produk, aktivasi, pembayaran, dan refund.
@@ -46,7 +46,7 @@ Pro Research adalah add-on berbayar resmi untuk Chartwizard:
 - Scanner intraday 1h dan 4h.
 - Kolom Record di Scanner.
 
-Harga Pro Research: Rp149.000 per bulan atau Rp1.490.000 per tahun. Satu lisensi berlaku untuk 2 PC. Pembayaran lewat Lynk.id (bulanan: https://lynk.id/codewizard/0j4z82e188gn, tahunan: https://lynk.id/codewizard/jr2qg5k48m85) atau QRIS di aplikasi bila diaktifkan. Pro membayar fitur analisis, bukan data.
+Harga Pro Research: Rp149.000 per bulan atau Rp1.490.000 per tahun. Satu lisensi berlaku untuk 2 PC. Pembayaran lewat Lynk.id (bulanan: https://lynk.id/codewizard/0j4z82e188gn, tahunan: https://lynk.id/codewizard/jr2qg5k48m85) atau QRIS di https://chart.codewizard.id/checkout/ dan di aplikasi. Pro membayar fitur analisis, bukan data.
 
 ## Data dan privasi
 

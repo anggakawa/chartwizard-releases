@@ -225,19 +225,22 @@ Agen tidak bisa sync atau mengubah watchlist. Satu-satunya yang bisa diubah adal
 Panduan langkah demi langkah dengan gambar ada di [cara mengaktifkan Pro](ACTIVATE-PRO.md).
 
 1. Beli Pro di Lynk.id: [bulanan](https://lynk.id/codewizard/0j4z82e188gn) atau
-   [tahunan](https://lynk.id/codewizard/jr2qg5k48m85), atau bayar dengan **QRIS** di dalam app bila tersedia.
+   [tahunan](https://lynk.id/codewizard/jr2qg5k48m85), atau bayar dengan **QRIS** di
+   [halaman checkout](https://chart.codewizard.id/checkout/) atau di app.
 2. Di Chartwizard, buka **Settings → Pro Research**.
 3. Untuk pembelian Lynk.id, isi **Email used to pay** dan **Order ID** dari struk Lynk.id, lalu pilih **Activate**.
-   Untuk QRIS, pembayaran terhubung ke akun dan aktif otomatis.
-4. Setelah aktif, bagian ini menampilkan **Licence key** kamu. Pilih **Copy** dan simpan.
+   Untuk QRIS, masuk di **Settings → Account** dengan email yang kamu pakai saat membayar.
+4. Untuk pembelian Lynk.id, bagian ini lalu menampilkan **Licence key** kamu. Pilih **Copy** dan simpan.
 
 **PC kedua.** Satu lisensi berlaku untuk 2 PC. Di PC kedua, isi email dan Order ID yang sama, atau tempel licence key di
-**Licence key** lalu pilih **Activate with key**.
+**Licence key** lalu pilih **Activate with key**. Bayar lewat QRIS? Cukup masuk dengan email yang sama.
 
 **PC ketiga.** Jika kedua slot sudah terpakai, aplikasi menampilkan daftar PC kamu beserta kapan terakhir terlihat.
-Pilih **Release** pada PC yang sudah tidak dipakai untuk mengosongkan slotnya.
+Pilih **Release** pada PC yang sudah tidak dipakai untuk mengosongkan slotnya. Untuk pembelian QRIS,
+[hubungi kami](https://chart.codewizard.id/kontak/).
 
-**Perpanjang.** Beli lagi dengan email yang sama, lalu pilih **Refresh** di **Settings → Pro Research**.
+**Perpanjang.** Beli lagi dengan email yang sama, lalu pilih **Refresh** di **Settings → Pro Research**. Untuk QRIS, pilih
+**Refresh entitlements** di **Settings → Account**.
 
 ## 12. Mencadangkan dan memulihkan data
 

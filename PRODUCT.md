@@ -38,8 +38,8 @@ The repository holds Chartwizard's installers and its public documentation; it h
    (Community) with proprietary add-on apps on top (Pro Research). Say what is open (chart, scanner, screener, sectors,
    paper trading, data adapters, MCP, Add-on SDK) and what Pro pays for (backtest, signal drilldown, strategy, intraday
    scanner, Record column).
-4. **Activate Pro.** QRIS in the app or Lynk.id with email and order ID, then the signed Pro Research add-on installs
-   itself.
+4. **Activate Pro.** QRIS on the website or in the app, then sign in with the same email; or Lynk.id with email and
+   order ID. The signed Pro Research add-on then installs itself.
 5. **Teach the app.** The guides cover the first sync, charts, indicators, drawings, Scanner, Screener, Sectors, Broker
    flow, paper trading, Bar Replay, Backtest, strategy, MCP, activation, backup and troubleshooting.
 6. **Present the Arthara partner offer.** Show Arthara Live as a separate paid add-on (Rp250.000/month, paid to
@@ -61,9 +61,9 @@ instinct for paper, ink and Instrument Sans, but has its own warmer, more editor
 ## Operating Context
 
 Visitors arrive on a phone as often as on a PC, often to read the guide or find an order ID while the app is open
-elsewhere. Downloads happen on the PC. GitHub Releases hosts the installers; Lynk.id handles payment; the app's licence
-server checks the order; the app installs Pro Research from its signed registry. This site links to all of them and
-changes none of them.
+elsewhere. Downloads happen on the PC. GitHub Releases hosts the installers; Lynk.id and Sumopod (QRIS) handle payment;
+the app's licence server checks the order; the app installs Pro Research from its signed registry. This site links to
+all of them and changes none of them.
 
 ## Capabilities and Constraints
 
@@ -74,8 +74,10 @@ changes none of them.
   other-language link. `ACTIVATE-PRO.md` holds both languages on one page (Indonesian first, then `#english`).
 - Download links, release data, Lynk.id product links and the activation steps are content owned outside the design. A
   design change must not edit them.
-- Pro is bought through `/checkout/` (`/en/checkout/`): plan, order summary, agreement, then the plan's Lynk.id page. The
-  site takes no payment and collects no email itself. QRIS stays disabled there until Sumopod is live.
+- Pro is bought through `/checkout/` (`/en/checkout/`): plan, order summary, agreement, then the plan's Lynk.id page or a
+  QRIS page on Sumopod. The site takes no payment itself. It asks for an email only for QRIS, sends it to the licence
+  server and stores none. `qris_checkout` in `_config.yml` controls whether QRIS shows; `/checkout/selesai/`
+  (`/en/checkout/done/`) follows a QRIS order until it is paid.
 - `/syarat/` (terms and refunds), `/privasi/` and `/kontak/` hold both languages on one page, like `ACTIVATE-PRO.md`. The
   contact details come from `contact_email` and `contact_whatsapp` in `_config.yml`.
 - The site does not print Pro prices in a hard-coded comparison table; the price cards read from `i18n.yml`, and the

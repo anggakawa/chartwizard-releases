@@ -11,7 +11,7 @@ contact_whatsapp: ""
 # The server that sells Pro by QRIS. Its SITE_URL must be this site's url, or the checkout cannot reach it.
 licence_server: "https://licenses.mangga.dev"
 # QRIS on the checkout page: "off", "preview" (only at /checkout/?qris=1) or "on". Also off while the server takes no QRIS.
-qris_checkout: "preview"
+qris_checkout: "on"
 
 markdown: kramdown
 kramdown:
@@ -61,6 +61,6 @@ defaults:
       alt_url: "ACTIVATE-PRO.html#english"
       title: "Cara mengaktifkan Chartwizard Pro"
       seo_title: "Cara Mengaktifkan Chartwizard Pro (Lynk.id & QRIS)"
-      description: "Langkah membeli dan mengaktifkan lisensi Chartwizard Pro Research lewat QRIS di aplikasi atau Lynk.id: Order ID, PC kedua, perpanjangan, dan solusi error."
+      description: "Langkah membeli dan mengaktifkan lisensi Chartwizard Pro Research lewat QRIS atau Lynk.id: Order ID, PC kedua, perpanjangan, dan solusi error."
       bilingual: true
       og_type: article
