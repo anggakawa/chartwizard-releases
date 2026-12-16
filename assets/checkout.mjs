@@ -1,6 +1,6 @@
 // The checkout page: plan, payment method, agreement, then Lynk.id or a QRIS order on the licence server. QRIS starts out as
 // "coming soon" and turns on only when the site setting and the server both allow it.
-import { cleanCode, createApi, isEmail, messageKey, offersQris, saveOrder } from './checkout-core.mjs';
+import { asksForQris, cleanCode, createApi, isEmail, messageKey, offersQris, saveOrder } from './checkout-core.mjs';
 
 const RESEND_AFTER_S = 60;
 
@@ -74,7 +74,8 @@ async function sendCode() {
   if (send.disabled) return;
   const address = email.value.trim();
   if (!isEmail(address)) return emailError(messages.email_bad);
-  resetCode();
+  // The last code stays usable until a new one is on its way: its email may only be slow.
+  codeError(null);
   emailError(null);
   payError(null);
   send.disabled = true;
@@ -82,6 +83,7 @@ async function sendCode() {
     const { challengeId } = await api.sendCode(address);
     if (email.value.trim() !== address) return; // The email changed meanwhile; the change already reset the button.
     challenge = { id: challengeId, address };
+    code.value = '';
     $('[data-code-sent]').hidden = false;
     startCooldown();
     code.focus();
@@ -163,7 +165,7 @@ window.addEventListener('pageshow', (event) => {
 });
 
 const { qris: mode } = form.dataset;
-if (mode !== 'off') {
+if (asksForQris(mode, window.location.search)) {
   api.methods().then((answer) => {
     if (!offersQris(mode, window.location.search, answer)) return;
     methods.find((input) => input.value === 'qris').disabled = false;

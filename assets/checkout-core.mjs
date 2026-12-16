@@ -4,12 +4,17 @@ const ORDER_KEY = 'cw-checkout-order';
 const ORDER_TTL_MS = 7 * 86_400_000;
 const POLL_MS = 5000;
 const POLL_FOR_MS = 10 * 60_000;
+/** Longer than the server waits for Sumopod (15 s), so a slow order is not given up on here. */
+const ANSWER_WITHIN_MS = 30_000;
 
-/** `mode` is the site setting `qris_checkout`; `preview` shows QRIS only to someone who opens the page with ?qris=1. */
-export function offersQris(mode, search, methods) {
-  if (methods?.qris !== true) return false;
-  return mode === 'on' || (mode === 'preview' && new URLSearchParams(search).get('qris') === '1');
-}
+/**
+ * Whether the page may show QRIS, and so needs to ask the server. `mode` is the site setting `qris_checkout`; `preview` shows
+ * QRIS only to someone who opens the page with ?qris=1.
+ */
+export const asksForQris = (mode, search) =>
+  mode === 'on' || (mode === 'preview' && new URLSearchParams(search).get('qris') === '1');
+
+export const offersQris = (mode, search, methods) => methods?.qris === true && asksForQris(mode, search);
 
 export const isEmail = (text) => /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(text.trim());
 
@@ -41,15 +46,17 @@ export class ApiError extends Error {
   }
 }
 
-export function createApi({ base, fetch }) {
+export function createApi({ base, fetch, timeoutMs = ANSWER_WITHIN_MS }) {
   async function call(path, init) {
+    const signal = AbortSignal.timeout?.(timeoutMs); // Safari before 16 has no timeout() and waits as long as it likes.
     let res;
     try {
-      res = await fetch(base + path, init);
+      res = await fetch(base + path, { ...init, signal });
     } catch {
       throw new ApiError('offline');
     }
     const body = await res.json().catch(() => null);
+    if (body === null && signal?.aborted) throw new ApiError('offline');
     if (!res.ok || body === null) throw new ApiError(typeof body?.error === 'string' ? body.error : `http_${res.status}`);
     return body;
   }

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  cleanCode, createApi, formatPaidUntil, isEmail, loadOrder, messageKey, nextPollMs, offersQris, saveOrder,
+  asksForQris, cleanCode, createApi, formatPaidUntil, isEmail, loadOrder, messageKey, nextPollMs, offersQris, saveOrder,
 } from '../../assets/checkout-core.mjs';
 
 const DAY = 86_400_000;
@@ -112,4 +112,20 @@ test('the paid date reads as in the receipt: the day in Jakarta', () => {
   const paidUntil = Date.parse('2026-11-22T17:00:00Z') / 1000; // 23 November, 00:00 WIB
   assert.equal(formatPaidUntil(paidUntil, 'id'), '23 November 2026');
   assert.equal(formatPaidUntil(paidUntil - 1, 'en'), '22 November 2026');
+});
+
+test('the page asks the server only when its answer could show QRIS', () => {
+  assert.equal(asksForQris('on', ''), true);
+  assert.equal(asksForQris('preview', '?qris=1'), true);
+  assert.equal(asksForQris('preview', '?plan=yearly'), false);
+  assert.equal(asksForQris('off', '?qris=1'), false);
+  assert.equal(asksForQris(undefined, '?qris=1'), false);
+});
+
+test('a server that never answers, or stops halfway, reads as no connection', { timeout: 1000 }, async () => {
+  const aborted = (signal) => new Promise((_, reject) => signal.addEventListener('abort', () => reject(signal.reason)));
+  const silent = createApi({ base: '', timeoutMs: 20, fetch: (_url, { signal }) => aborted(signal) });
+  await assert.rejects(silent.status('a.b'), { code: 'offline' });
+  const halfway = createApi({ base: '', timeoutMs: 20, fetch: async (_url, { signal }) => ({ ok: true, status: 200, json: () => aborted(signal) }) });
+  await assert.rejects(halfway.methods(), { code: 'offline' });
 });
