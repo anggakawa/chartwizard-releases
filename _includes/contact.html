@@ -1,0 +1,12 @@
+{%- if site.contact_email != "" or site.contact_whatsapp != "" -%}
+<ul>
+  {%- if site.contact_email != "" %}
+  <li>Email: <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></li>
+  {%- endif %}
+  {%- if site.contact_whatsapp != "" %}
+  <li>WhatsApp: <a href="https://wa.me/{{ site.contact_whatsapp }}">+{{ site.contact_whatsapp }}</a></li>
+  {%- endif %}
+</ul>
+{%- else -%}
+<p><strong>[KONTAK BELUM DIISI: isi contact_email atau contact_whatsapp di _config.yml]</strong></p>
+{%- endif -%}

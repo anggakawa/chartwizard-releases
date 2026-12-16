@@ -53,7 +53,7 @@
   }
   </script>
 </head>
-<body class="{% if page.nav == 'guide' or page.nav == 'activate' %}page-doc{% else %}page-home{% endif %}">
+<body class="{% if page.nav == 'guide' or page.nav == 'activate' or page.nav == 'legal' or page.nav == 'checkout' %}page-doc{% else %}page-home{% endif %}">
   <a class="skip-link" href="#main">{{ t.skip_link }}</a>
   <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
 
@@ -137,6 +137,10 @@
         <a href="{{ t.home_url | relative_url }}#arthara">{{ t.footer_arthara }}</a>
         <a href="{{ t.home_url | relative_url }}#data">{{ t.footer_data_section }}</a>
         <a href="{{ t.home_url | relative_url }}#faq">{{ t.faq.title }}</a>
+        <a href="{{ t.terms_url | relative_url }}">{{ t.footer_terms }}</a>
+        <a href="{{ t.refund_url | relative_url }}">{{ t.footer_refund }}</a>
+        <a href="{{ t.privacy_url | relative_url }}">{{ t.footer_privacy }}</a>
+        <a href="{{ t.contact_url | relative_url }}">{{ t.footer_contact }}</a>
         <span>{{ t.footer_analysis_note }}</span>
       </div>
     </div>

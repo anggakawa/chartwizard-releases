@@ -1,0 +1,83 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign c = t.checkout -%}
+{%- assign p = t.pricing -%}
+<section class="checkout">
+  <div class="wrap">
+    <a class="doc-back" href="{{ t.home_url | relative_url }}#pricing"><span aria-hidden="true">←</span> {{ c.back }}</a>
+    <header class="checkout-head">
+      <h1>{{ c.title }}</h1>
+      <p class="section-lead">{{ c.lead }}</p>
+    </header>
+
+    <form class="checkout-grid" data-checkout novalidate>
+      <div class="checkout-steps">
+        <fieldset class="checkout-step">
+          <legend>{{ c.plan_title }}</legend>
+          <div class="choice-list">
+            <label class="choice">
+              <input type="radio" name="plan" value="monthly" checked data-url="{{ t.lynk_monthly }}" data-name="{{ c.monthly }}" data-term="{{ c.monthly_term }}" data-price="{{ p.pro_price_monthly }}">
+              <span class="choice-text"><b>{{ c.monthly }}</b><small>{{ c.monthly_note }}</small></span>
+              <span class="choice-price">{{ p.pro_price_monthly }}</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="plan" value="yearly" data-url="{{ t.lynk_yearly }}" data-name="{{ c.yearly }}" data-term="{{ c.yearly_term }}" data-price="{{ p.pro_price_yearly }}">
+              <span class="choice-text"><b>{{ c.yearly }}</b><small>{{ c.yearly_note }}</small></span>
+              <span class="choice-price">{{ p.pro_price_yearly }}</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="checkout-step">
+          <legend>{{ c.method_title }}</legend>
+          <div class="choice-list">
+            <label class="choice">
+              <input type="radio" name="method" value="lynk" checked>
+              <span class="choice-text"><b>Lynk.id</b><small>{{ c.lynk_note }}</small></span>
+            </label>
+            <label class="choice is-disabled">
+              <input type="radio" name="method" value="qris" disabled>
+              <span class="choice-text"><b>QRIS</b><small>{{ c.qris_note }}</small></span>
+              <span class="choice-soon">{{ c.soon }}</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <section class="checkout-step">
+          <h2>{{ c.after_title }}</h2>
+          <ol class="checkout-after">
+            {%- for step in c.after_steps %}
+            <li>{{ step }}</li>
+            {%- endfor %}
+          </ol>
+          <a class="text-link" href="{{ t.activate_url | relative_url }}">{{ p.activate_link }} <span aria-hidden="true">→</span></a>
+        </section>
+      </div>
+
+      <aside class="checkout-summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">{{ c.summary_title }}</h2>
+        <p class="summary-product"><b>Chartwizard Pro Research</b>{{ c.product_note }}</p>
+        <dl aria-live="polite">
+          <div><dt>{{ c.row_plan }}</dt><dd data-out="name">{{ c.monthly }}</dd></div>
+          <div><dt>{{ c.row_term }}</dt><dd data-out="term">{{ c.monthly_term }}</dd></div>
+          <div><dt>{{ c.row_seats }}</dt><dd>{{ c.seats }}</dd></div>
+          <div><dt>{{ c.row_renewal }}</dt><dd>{{ c.renewal }}</dd></div>
+          <div class="summary-total"><dt>{{ c.row_total }}</dt><dd data-out="price">{{ p.pro_price_monthly }}</dd></div>
+        </dl>
+        <div class="checkout-js">
+          <label class="checkout-agree">
+            <input type="checkbox" name="agree" aria-describedby="agree-error">
+            <span>{{ c.agree }}</span>
+          </label>
+          <p class="checkout-error" id="agree-error" role="alert" data-error hidden>{{ c.agree_error }}</p>
+          <button class="btn btn-primary btn-lg btn-full" type="submit">{{ c.pay }} <span data-out="price">{{ p.pro_price_monthly }}</span></button>
+        </div>
+        <noscript>
+          <p class="summary-note">{{ c.agree_noscript }}</p>
+          <p><a class="btn btn-primary btn-full" href="{{ t.lynk_monthly }}">{{ p.pro_cta_monthly }}</a></p>
+          <p><a class="btn btn-outline btn-full" href="{{ t.lynk_yearly }}">{{ p.pro_cta_yearly }}</a></p>
+        </noscript>
+        <p class="summary-note">{{ c.redirect_note }}</p>
+      </aside>
+    </form>
+  </div>
+</section>

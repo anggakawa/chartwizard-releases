@@ -38,6 +38,15 @@ id:
   footer_arthara: Arthara Live
   footer_guide: Panduan
   footer_activate: Aktivasi Pro
+  checkout_url: /checkout/
+  terms_url: /syarat/
+  refund_url: "/syarat/#refund"
+  privacy_url: /privasi/
+  contact_url: /kontak/
+  footer_terms: Syarat layanan
+  footer_refund: Kebijakan refund
+  footer_privacy: Kebijakan privasi
+  footer_contact: Kontak
   footer_releases: Semua rilis
   footer_license: Lisensi Apache-2.0
   footer_boundary: Aturan open core
@@ -215,6 +224,41 @@ id:
       Boleh fork, asal pakai nama dan ikon sendiri. Merek Chartwizard tetap milik proyek.
     note_link: "Baca kebijakan merek"
 
+  checkout:
+    back: "Kembali ke harga"
+    title: "Checkout"
+    lead: "Beli lisensi Pro Research untuk Chartwizard. Pilih paket, cek ringkasan, lalu bayar."
+    plan_title: "1. Pilih paket"
+    monthly: "Bulanan"
+    monthly_note: "Akses Pro Research selama 30 hari"
+    monthly_term: "30 hari"
+    yearly: "Tahunan"
+    yearly_note: "Akses Pro Research selama 365 hari, hemat 2 bulan"
+    yearly_term: "365 hari"
+    method_title: "2. Pilih cara bayar"
+    lynk_note: "Bayar di halaman Lynk.id. Struk dan Order ID dikirim ke emailmu."
+    qris_note: "Bayar dengan scan kode QR. Belum aktif."
+    soon: "Segera hadir"
+    after_title: "3. Setelah bayar"
+    after_steps:
+      - "Cari Order ID di email struk dari Lynk.id."
+      - "Buka Chartwizard, lalu masuk ke <b>Settings → Pro Research</b>."
+      - "Isi email pembayaran dan Order ID, lalu pilih <b>Activate</b>."
+    summary_title: "Ringkasan pesanan"
+    product_note: "Lisensi software digital. Tidak ada barang yang dikirim."
+    row_plan: "Paket"
+    row_term: "Masa aktif"
+    row_seats: "Lisensi"
+    seats: "2 PC"
+    row_renewal: "Perpanjangan"
+    renewal: "Manual"
+    row_total: "Total"
+    agree: 'Aku setuju dengan <a href="/syarat/">syarat layanan</a>, <a href="/syarat/#refund">kebijakan refund</a>, dan <a href="/privasi/">kebijakan privasi</a>.'
+    agree_error: "Centang persetujuan ini dulu untuk lanjut bayar."
+    agree_noscript: 'Dengan membayar, kamu setuju dengan <a href="/syarat/">syarat layanan dan refund</a> serta <a href="/privasi/">kebijakan privasi</a>.'
+    pay: "Bayar"
+    redirect_note: "Kamu akan dibawa ke Lynk.id untuk mengisi email dan menyelesaikan pembayaran. Pro tidak termasuk data pasar dan bukan nasihat investasi."
+
   pricing:
     eyebrow: "HARGA"
     title: "Gratis buat charting. Pro kalau mau backtest."
@@ -236,8 +280,8 @@ id:
     pro_period_yearly: "/ tahun"
     pro_save: "2 bulan gratis"
     pro_body: "Engine riset buat uji pola, sinyal, dan aturan keluar."
-    pro_cta_monthly: "Bayar bulanan"
-    pro_cta_yearly: "Bayar tahunan"
+    pro_cta_monthly: "Beli bulanan"
+    pro_cta_yearly: "Beli tahunan"
     pro_note: "Satu lisensi untuk 2 PC. Bayar via Lynk.id atau QRIS di app kalau tersedia."
     activate_link: "Cara mengaktifkan Pro"
     compare_title: "Isi tiap paket"
@@ -548,6 +592,15 @@ en:
   footer_arthara: Arthara Live
   footer_guide: Guide
   footer_activate: Activate Pro
+  checkout_url: /en/checkout/
+  terms_url: "/syarat/#english"
+  refund_url: "/syarat/#refunds"
+  privacy_url: "/privasi/#english"
+  contact_url: "/kontak/#english"
+  footer_terms: Terms of service
+  footer_refund: Refund policy
+  footer_privacy: Privacy policy
+  footer_contact: Contact
   footer_releases: All releases
   footer_license: Apache-2.0 license
   footer_boundary: Open-core boundary
@@ -726,6 +779,41 @@ en:
       project.
     note_link: "Read the trademark policy"
 
+  checkout:
+    back: "Back to pricing"
+    title: "Checkout"
+    lead: "Buy a Pro Research licence for Chartwizard. Pick a plan, check the summary, then pay."
+    plan_title: "1. Pick a plan"
+    monthly: "Monthly"
+    monthly_note: "Pro Research for 30 days"
+    monthly_term: "30 days"
+    yearly: "Yearly"
+    yearly_note: "Pro Research for 365 days, 2 months free"
+    yearly_term: "365 days"
+    method_title: "2. Pick a payment method"
+    lynk_note: "Pay on Lynk.id. The receipt and Order ID go to your email."
+    qris_note: "Pay by scanning a QR code. Not active yet."
+    soon: "Coming soon"
+    after_title: "3. After you pay"
+    after_steps:
+      - "Find the Order ID in the receipt email from Lynk.id."
+      - "Open Chartwizard and go to <b>Settings → Pro Research</b>."
+      - "Enter the email you paid with and the Order ID, then choose <b>Activate</b>."
+    summary_title: "Order summary"
+    product_note: "A digital software licence. Nothing is shipped."
+    row_plan: "Plan"
+    row_term: "Active for"
+    row_seats: "Licence"
+    seats: "2 PCs"
+    row_renewal: "Renewal"
+    renewal: "Manual"
+    row_total: "Total"
+    agree: 'I agree to the <a href="/syarat/#english">terms of service</a>, the <a href="/syarat/#refunds">refund policy</a>, and the <a href="/privasi/#english">privacy policy</a>.'
+    agree_error: "Tick this box to continue to payment."
+    agree_noscript: 'By paying, you agree to the <a href="/syarat/#english">terms and refund policy</a> and the <a href="/privasi/#english">privacy policy</a>.'
+    pay: "Pay"
+    redirect_note: "You will go to Lynk.id to enter your email and complete the payment. Pro does not include market data and is not investment advice."
+
   pricing:
     eyebrow: "PRICING"
     title: "Free to chart. Pro when you want to backtest."
@@ -747,8 +835,8 @@ en:
     pro_period_yearly: "/ year"
     pro_save: "2 months free"
     pro_body: "The research engine for testing patterns, signals, and exit rules."
-    pro_cta_monthly: "Pay monthly"
-    pro_cta_yearly: "Pay yearly"
+    pro_cta_monthly: "Buy monthly"
+    pro_cta_yearly: "Buy yearly"
     pro_note: "One licence covers 2 PCs. Pay via Lynk.id or QRIS in the app when available."
     activate_link: "How to activate Pro"
     compare_title: "What's in each plan"

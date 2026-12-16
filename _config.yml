@@ -4,6 +4,10 @@ title: Chartwizard
 url: https://chart.codewizard.id
 baseurl: ""
 
+# Public contact details, shown on /kontak/ and in the legal pages. Must be filled in before those pages go live.
+contact_email: "angga@codewizard.id"
+contact_whatsapp: ""
+
 markdown: kramdown
 kramdown:
   input: GFM

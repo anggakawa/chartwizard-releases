@@ -307,8 +307,8 @@
           {%- endfor %}
         </ul>
         <div class="price-actions">
-          <a class="btn btn-light btn-full" href="{{ t.lynk_monthly }}">{{ t.pricing.pro_cta_monthly }} <span aria-hidden="true">↗</span></a>
-          <a class="btn btn-ghost-light btn-full" href="{{ t.lynk_yearly }}">{{ t.pricing.pro_cta_yearly }} <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-light btn-full" href="{{ t.checkout_url | relative_url }}?plan=monthly">{{ t.pricing.pro_cta_monthly }} <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost-light btn-full" href="{{ t.checkout_url | relative_url }}?plan=yearly">{{ t.pricing.pro_cta_yearly }} <span aria-hidden="true">→</span></a>
         </div>
         <p class="price-note">{{ t.pricing.pro_note }}</p>
         <p class="price-note"><a class="text-link text-link-light" href="{{ t.activate_url | relative_url }}">{{ t.pricing.activate_link }} <span aria-hidden="true">→</span></a></p>

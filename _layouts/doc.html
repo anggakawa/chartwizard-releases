@@ -2,13 +2,15 @@
 layout: default
 ---
 {%- assign t = site.data.i18n[page.lang] -%}
+{%- assign activate_href = t.activate_url | relative_url -%}
+{%- assign guide_href = t.guide_url | relative_url -%}
 <article class="doc">
   <div class="wrap doc-top">
     <a class="doc-back" href="{{ t.home_url | relative_url }}">
       <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
       {{ t.back_home }}
     </a>
-    <span class="doc-eyebrow">{{ t.guide_eyebrow }}</span>
+    <span class="doc-eyebrow">{{ page.eyebrow | default: t.guide_eyebrow }}</span>
   </div>
   <div class="wrap doc-grid">
     <div class="doc-body">
@@ -17,7 +19,7 @@ layout: default
     <aside class="doc-toc" data-doc-toc>
       <p class="doc-toc-title">{{ t.on_this_page }}</p>
       <nav aria-label="{{ t.on_this_page }}" data-doc-toc-nav></nav>
-      <div class="doc-help">{{ t.docs_help | replace: '%activate%', t.activate_url | replace: '%guide%', t.guide_url }}</div>
+      <div class="doc-help">{{ t.docs_help | replace: '%activate%', activate_href | replace: '%guide%', guide_href }}</div>
     </aside>
   </div>
 </article>

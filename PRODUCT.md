@@ -74,6 +74,10 @@ changes none of them.
   other-language link. `ACTIVATE-PRO.md` holds both languages on one page (Indonesian first, then `#english`).
 - Download links, release data, Lynk.id product links and the activation steps are content owned outside the design. A
   design change must not edit them.
+- Pro is bought through `/checkout/` (`/en/checkout/`): plan, order summary, agreement, then the plan's Lynk.id page. The
+  site takes no payment and collects no email itself. QRIS stays disabled there until Sumopod is live.
+- `/syarat/` (terms and refunds), `/privasi/` and `/kontak/` hold both languages on one page, like `ACTIVATE-PRO.md`. The
+  contact details come from `contact_email` and `contact_whatsapp` in `_config.yml`.
 - The site does not print Pro prices in a hard-coded comparison table; the price cards read from `i18n.yml`, and the
   Lynk.id pages remain the source of truth.
 - Screenshots in `images/` are captures of the real app running on a fictitious market (invented tickers, companies and
