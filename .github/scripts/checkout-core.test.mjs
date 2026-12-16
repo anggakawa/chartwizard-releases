@@ -123,7 +123,11 @@ test('the page asks the server only when its answer could show QRIS', () => {
 });
 
 test('a server that never answers, or stops halfway, reads as no connection', { timeout: 1000 }, async () => {
-  const aborted = (signal) => new Promise((_, reject) => signal.addEventListener('abort', () => reject(signal.reason)));
+  // The timer stands in for the open connection: a timeout signal alone does not keep Node running.
+  const aborted = (signal) => new Promise((_, reject) => {
+    const connection = setTimeout(() => {}, 1000);
+    signal.addEventListener('abort', () => { clearTimeout(connection); reject(signal.reason); });
+  });
   const silent = createApi({ base: '', timeoutMs: 20, fetch: (_url, { signal }) => aborted(signal) });
   await assert.rejects(silent.status('a.b'), { code: 'offline' });
   const halfway = createApi({ base: '', timeoutMs: 20, fetch: async (_url, { signal }) => ({ ok: true, status: 200, json: () => aborted(signal) }) });
