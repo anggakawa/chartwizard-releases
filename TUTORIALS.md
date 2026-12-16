@@ -218,19 +218,21 @@ provider.
 The step-by-step guide with pictures, in Indonesian and English, is [how to activate Pro](ACTIVATE-PRO.md).
 
 1. Buy Pro on Lynk.id: [monthly](https://lynk.id/codewizard/0j4z82e188gn) or
-   [yearly](https://lynk.id/codewizard/jr2qg5k48m85), or pay with **QRIS** in the app when it is available.
+   [yearly](https://lynk.id/codewizard/jr2qg5k48m85), or pay with **QRIS** on the
+   [checkout page](https://chart.codewizard.id/en/checkout/) or in the app.
 2. In Chartwizard, open **Settings → Pro Research**.
 3. For a Lynk.id purchase, enter the **Email used to pay** and the **Order ID** from your Lynk.id receipt, then choose
-   **Activate**. QRIS payments are tied to your account and activate automatically.
-4. Once active, the section shows your **Licence key**. Choose **Copy** and keep it.
+   **Activate**. For QRIS, sign in under **Settings → Account** with the email you paid with.
+4. For a Lynk.id purchase, the section then shows your **Licence key**. Choose **Copy** and keep it.
 
 **Second PC.** One licence covers 2 PCs. On the second PC, enter the same email and order ID, or paste the licence key
-under **Licence key** and choose **Activate with key**.
+under **Licence key** and choose **Activate with key**. If you paid by QRIS, just sign in with the same email.
 
 **Third PC.** If both seats are taken, the app lists your PCs with when each was last seen. Choose **Release** on one
-you no longer use to free its seat.
+you no longer use to free its seat. For a QRIS purchase, [contact us](https://chart.codewizard.id/kontak/#english).
 
-**Renew.** Buy again with the same email, then choose **Refresh** in **Settings → Pro Research**.
+**Renew.** Buy again with the same email, then choose **Refresh** in **Settings → Pro Research**. For QRIS, choose
+**Refresh entitlements** in **Settings → Account**.
 
 ## 12. Back up and restore
 

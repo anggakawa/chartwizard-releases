@@ -54,11 +54,13 @@ The Pro price pays for Chartwizard's analysis features, not for data: every plan
 One licence covers 2 PCs.
 
 Buy Pro on Lynk.id: [monthly](https://lynk.id/codewizard/0j4z82e188gn) or
-[yearly](https://lynk.id/codewizard/jr2qg5k48m85). QRIS is also available in the app when the payment server enables it.
+[yearly](https://lynk.id/codewizard/jr2qg5k48m85). Or pay with QRIS on the
+[checkout page](https://chart.codewizard.id/en/checkout/) or in the app.
 
 **Activate:** in Chartwizard, open **Settings → Pro Research** and enter the email you paid with and the order ID from
-your Lynk.id receipt. For QRIS, the purchase is tied to your account. Open **Backtest** or **Scanner** once while online
-to let the app install the research engine. Step by step, with pictures: [how to activate Pro](ACTIVATE-PRO.md).
+your Lynk.id receipt. If you paid by QRIS, sign in under **Settings → Account** with the same email instead. Open
+**Backtest** or **Scanner** once while online to let the app install the research engine. Step by step, with pictures:
+[how to activate Pro](ACTIVATE-PRO.md).
 
 ## Update
 
@@ -100,8 +102,9 @@ screener; rotasi sektor; broker flow dengan key sendiri; paper trading; Bar Repl
 Record di Scanner.
 
 Untuk Pro: beli di Lynk.id ([bulanan](https://lynk.id/codewizard/0j4z82e188gn) atau
-[tahunan](https://lynk.id/codewizard/jr2qg5k48m85)), atau bayar dengan QRIS di app bila diaktifkan. Lalu buka
-**Settings → Pro Research** dan masukkan email pembayaran serta order ID dari struk Lynk.id. Satu lisensi untuk 2 PC.
+[tahunan](https://lynk.id/codewizard/jr2qg5k48m85)), lalu buka **Settings → Pro Research** dan masukkan email pembayaran
+serta order ID dari struk. Atau bayar dengan QRIS di [halaman checkout](https://chart.codewizard.id/checkout/) atau di
+app, lalu masuk di **Settings → Account** dengan email yang sama. Satu lisensi untuk 2 PC.
 Buka **Backtest** atau **Scanner** sekali saat online agar app memasang engine riset. Panduan lengkap dengan gambar:
 [cara mengaktifkan Pro](ACTIVATE-PRO.md). Harga Pro membayar fitur analisa Chartwizard, bukan data.
 

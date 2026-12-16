@@ -29,13 +29,18 @@ akun.
 | Detail pesanan dari penyedia pembayaran: Order ID, paket, jumlah, waktu bayar, dan data pembeli yang disertakan | Mengaktifkan lisensi, mengurus masalah pembayaran, dan catatan transaksi |
 | ID dan nama PC yang diaktifkan | Menjaga batas 2 PC per lisensi |
 
-Server kami juga menerima alamat IP saat aplikasi terhubung, untuk membatasi percobaan yang berlebihan.
+Server kami juga menerima alamat IP saat aplikasi terhubung dan saat kamu memakai halaman checkout di situs ini, untuk
+membatasi percobaan yang berlebihan.
+
+Setelah kamu membuat pesanan QRIS di situs ini, browser kamu menyimpan nomor pesanan dan kunci untuk mengecek statusnya
+selama paling lama 7 hari. Data ini tidak dipakai untuk melacak kamu.
 
 Kami **tidak** menerima atau menyimpan nomor kartu, PIN, atau kata sandi bankmu. Kami tidak menjual datamu.
 
 ## Pihak lain yang terlibat
 
 - **Lynk.id** memproses pembayaran dan punya kebijakan privasinya sendiri.
+- **Sumopod** memproses pembayaran QRIS dan punya kebijakan privasinya sendiri.
 - **Penyedia email** mengirim kode masuk dan struk dari kami.
 - **GitHub** menampung situs ini dan file unduhan.
 - **Provider data pasar** yang kamu pilih menerima permintaan langsung dari PC kamu.
@@ -66,13 +71,18 @@ Price data, charts, drawings, scans, and backtests are stored on your PC. The fr
 | Order details from the payment provider: Order ID, plan, amount, time paid, and the buyer details it includes | Activating the licence, sorting out payment problems, and transaction records |
 | The ID and name of each activated PC | Keeping to 2 PCs per licence |
 
-Our server also receives your IP address when the app connects, to limit excessive attempts.
+Our server also receives your IP address when the app connects and when you use the checkout on this site, to limit
+excessive attempts.
+
+After you create a QRIS order on this site, your browser keeps the order number and a key for checking its status for up
+to 7 days. This is not used to track you.
 
 We do **not** receive or store card numbers, PINs, or bank passwords. We do not sell your data.
 
 ### Others involved
 
 - **Lynk.id** processes payments under its own privacy policy.
+- **Sumopod** processes QRIS payments under its own privacy policy.
 - **An email provider** sends our sign-in codes and receipts.
 - **GitHub** hosts this site and the downloads.
 - **The market data provider** you choose receives requests straight from your PC.

@@ -326,7 +326,7 @@ id:
     pro_body: "Engine riset buat uji pola, sinyal, dan aturan keluar."
     pro_cta_monthly: "Beli bulanan"
     pro_cta_yearly: "Beli tahunan"
-    pro_note: "Satu lisensi untuk 2 PC. Bayar via Lynk.id atau QRIS di app kalau tersedia."
+    pro_note: "Satu lisensi untuk 2 PC. Bayar via QRIS atau Lynk.id."
     activate_link: "Cara mengaktifkan Pro"
     compare_title: "Isi tiap paket"
     compare_free: Free
@@ -367,7 +367,7 @@ id:
       Di Pro, kamu membayar fitur analisis, bukan data. Data tetap datang dari provider pilihanmu langsung ke PC kamu,
       sesuai perjanjianmu dengan provider tersebut.
     seats: "Satu lisensi untuk 2 komputer."
-    payment_note: "Pembayaran via Lynk.id. QRIS muncul di app kalau diaktifkan di server."
+    payment_note: "Pembayaran via QRIS atau Lynk.id."
 
   arthara:
     eyebrow: "PENAWARAN PARTNER"
@@ -550,8 +550,8 @@ id:
           Scanner. Pro juga memasang engine riset resmi yang di-update terpisah dari app.
       - q: "Apakah perlu akun?"
         a: >-
-          Tidak, untuk charting, Scanner, dan Screener. Akun Chartwizard dipakai buat bayar via QRIS, mengelola
-          add-on, dan fitur akun lainnya. Lisensi dari Lynk.id tetap bisa diaktifkan pakai email dan Order ID.
+          Tidak, untuk charting, Scanner, dan Screener. Akun Chartwizard dipakai kalau kamu bayar via QRIS, di
+          website atau di app, dan buat mengelola add-on. Akunnya pakai email, tanpa kata sandi. Lisensi dari Lynk.id tetap bisa diaktifkan pakai email dan Order ID.
       - q: "Apa bedanya Arthara Live dengan API Arthara?"
         a: >-
           Arthara Live adalah add-on <b>Rp250.000/bulan</b> yang dibayar langsung ke Arthara dan aktif dari
@@ -925,7 +925,7 @@ en:
     pro_body: "The research engine for testing patterns, signals, and exit rules."
     pro_cta_monthly: "Buy monthly"
     pro_cta_yearly: "Buy yearly"
-    pro_note: "One licence covers 2 PCs. Pay via Lynk.id or QRIS in the app when available."
+    pro_note: "One licence covers 2 PCs. Pay by QRIS or Lynk.id."
     activate_link: "How to activate Pro"
     compare_title: "What's in each plan"
     compare_free: Free
@@ -966,7 +966,7 @@ en:
       With Pro, you pay for analysis, not for data. Data still comes from the provider you choose straight to your PC,
       under your own agreement with that provider.
     seats: "One licence covers 2 computers."
-    payment_note: "Payment via Lynk.id. QRIS shows up in the app when the server enables it."
+    payment_note: "Pay by QRIS or Lynk.id."
 
   arthara:
     eyebrow: "PARTNER OFFERING"
@@ -1147,8 +1147,8 @@ en:
           column in the Scanner. Pro also installs the official research engine, updated separately from the app.
       - q: "Do I need an account?"
         a: >-
-          No, not for charting, the Scanner, or the Screener. A Chartwizard account is for QRIS checkout, add-on
-          entitlements, and account features. A Lynk.id licence still activates with your email and order ID.
+          No, not for charting, the Scanner, or the Screener. You use a Chartwizard account when you pay by
+          QRIS, on the website or in the app, and to manage add-ons. It uses your email, with no password. A Lynk.id licence still activates with your email and order ID.
       - q: "What's the difference between Arthara Live and the Arthara API?"
         a: >-
           Arthara Live is a <b>Rp250,000/month</b> add-on paid directly to Arthara and switched on from
