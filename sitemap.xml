@@ -10,9 +10,12 @@ sitemap: false
 {%- if p.sitemap == false or p.url == '/sitemap.xml' -%}
   {%- assign include_page = false -%}
 {%- endif -%}
-{%- assign ext = p.url | split: '.' | last -%}
-{%- if ext == 'xml' or ext == 'txt' -%}
-  {%- assign include_page = false -%}
+{%- assign last_char = p.url | slice: -1, 1 -%}
+{%- if last_char != '/' -%}
+  {%- assign ext = p.url | split: '.' | last -%}
+  {%- if ext != 'html' -%}
+    {%- assign include_page = false -%}
+  {%- endif -%}
 {%- endif -%}
 {%- if include_page %}
   <url>
