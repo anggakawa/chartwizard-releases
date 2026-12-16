@@ -3290,6 +3290,98 @@ html:not(.js) .copy-btn {
   white-space: nowrap;
 }
 
+.checkout-verify {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 1.25rem;
+}
+
+.field > label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: var(--weight-semibold);
+}
+
+.field-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.field input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.field input[aria-invalid="true"] {
+  border-color: #a83a26;
+}
+
+.field .field-code {
+  width: 10rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+}
+
+.field-hint {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.field .checkout-error {
+  margin: 0.4rem 0 0;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.pay-status {
+  max-width: 40rem;
+  padding: clamp(1.3rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.pay-status h2 {
+  line-height: 1.2;
+  margin-bottom: 0.6rem;
+  font-size: 1.5rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.03em;
+}
+
+.pay-status p {
+  line-height: 1.6;
+}
+
+.pay-status .btn,
+.pay-status .checkout-after {
+  margin-top: 1.2rem;
+}
+
+.pay-status .btn {
+  margin-right: 0.6rem;
+}
+
+.pay-status .checkout-error {
+  margin: 1rem 0 0;
+}
+
 .checkout-after {
   display: grid;
   gap: 0.5rem;

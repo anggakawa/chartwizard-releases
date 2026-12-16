@@ -9,7 +9,7 @@
       <p class="section-lead">{{ c.lead }}</p>
     </header>
 
-    <form class="checkout-grid" data-checkout novalidate>
+    <form class="checkout-grid" data-checkout data-server="{{ site.licence_server }}" data-qris="{{ site.qris_checkout }}" novalidate>
       <div class="checkout-steps">
         <fieldset class="checkout-step">
           <legend>{{ c.plan_title }}</legend>
@@ -34,18 +34,40 @@
               <input type="radio" name="method" value="lynk" checked>
               <span class="choice-text"><b>Lynk.id</b><small>{{ c.lynk_note }}</small></span>
             </label>
-            <label class="choice is-disabled">
+            <label class="choice is-disabled" data-qris-choice>
               <input type="radio" name="method" value="qris" disabled>
-              <span class="choice-text"><b>QRIS</b><small>{{ c.qris_note }}</small></span>
-              <span class="choice-soon">{{ c.soon }}</span>
+              <span class="choice-text"><b>QRIS</b><small data-qris-off>{{ c.qris_note_off }}</small><small data-qris-on hidden>{{ c.qris_note }}</small></span>
+              <span class="choice-soon" data-qris-off>{{ c.soon }}</span>
             </label>
+          </div>
+          <div class="checkout-verify" data-for="qris" hidden>
+            <div class="field">
+              <label for="checkout-email">{{ c.email_label }}</label>
+              <div class="field-row">
+                <input id="checkout-email" type="email" autocomplete="email" aria-describedby="email-hint email-error" data-email>
+                <button class="btn btn-outline" type="button" data-send data-resend="{{ c.resend_code }}">{{ c.send_code }}</button>
+              </div>
+              <p class="field-hint" id="email-hint">{{ c.email_hint }}</p>
+              <p class="checkout-error" id="email-error" role="alert" data-email-error hidden></p>
+            </div>
+            <div class="field">
+              <label for="checkout-code">{{ c.code_label }}</label>
+              <input class="field-code" id="checkout-code" type="text" inputmode="numeric" autocomplete="one-time-code" aria-describedby="code-sent code-error" data-code>
+              <p class="field-hint" id="code-sent" role="status"><span data-code-sent hidden>{{ c.code_sent }}</span></p>
+              <p class="checkout-error" id="code-error" role="alert" data-code-error hidden></p>
+            </div>
           </div>
         </fieldset>
 
         <section class="checkout-step">
           <h2>{{ c.after_title }}</h2>
-          <ol class="checkout-after">
+          <ol class="checkout-after" data-for="lynk">
             {%- for step in c.after_steps %}
+            <li>{{ step }}</li>
+            {%- endfor %}
+          </ol>
+          <ol class="checkout-after" data-for="qris" hidden>
+            {%- for step in c.qris_after_steps %}
             <li>{{ step }}</li>
             {%- endfor %}
           </ol>
@@ -69,15 +91,19 @@
             <span>{{ c.agree }}</span>
           </label>
           <p class="checkout-error" id="agree-error" role="alert" data-error hidden>{{ c.agree_error }}</p>
-          <button class="btn btn-primary btn-lg btn-full" type="submit">{{ c.pay }} <span data-out="price">{{ p.pro_price_monthly }}</span></button>
+          <p class="checkout-error" role="alert" data-pay-error hidden></p>
+          <button class="btn btn-primary btn-lg btn-full" type="submit" data-pay>{{ c.pay }} <span data-out="price">{{ p.pro_price_monthly }}</span></button>
         </div>
         <noscript>
           <p class="summary-note">{{ c.agree_noscript }}</p>
           <p><a class="btn btn-primary btn-full" href="{{ t.lynk_monthly }}">{{ p.pro_cta_monthly }}</a></p>
           <p><a class="btn btn-outline btn-full" href="{{ t.lynk_yearly }}">{{ p.pro_cta_yearly }}</a></p>
         </noscript>
-        <p class="summary-note">{{ c.redirect_note }}</p>
+        <p class="summary-note" data-for="lynk">{{ c.redirect_note }}</p>
+        <p class="summary-note" data-for="qris" hidden>{{ c.qris_redirect_note }}</p>
       </aside>
     </form>
+    <script type="application/json" data-checkout-messages>{{ c.messages | jsonify }}</script>
   </div>
 </section>
+<script type="module" src="{{ '/assets/checkout.mjs' | relative_url }}"></script>
