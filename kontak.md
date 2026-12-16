@@ -6,6 +6,9 @@ eyebrow: KONTAK
 permalink: /kontak/
 alt_url: /kontak/#english
 title: Kontak
+seo_title: "Kontak Codewizard · Dukungan Chartwizard"
+description: "Hubungi Codewizard untuk pertanyaan tentang Chartwizard, aktivasi Pro, pembayaran, atau refund. Email: angga@codewizard.id."
+bilingual: true
 ---
 # Kontak
 

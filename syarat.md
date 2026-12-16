@@ -6,6 +6,9 @@ eyebrow: LEGAL
 permalink: /syarat/
 alt_url: /syarat/#english
 title: Syarat layanan dan refund
+seo_title: "Syarat Layanan & Kebijakan Refund · Chartwizard"
+description: "Syarat layanan, kebijakan refund, dan ketentuan lisensi Chartwizard Pro Research dari Codewizard. Tersedia dalam Bahasa Indonesia dan Inggris."
+bilingual: true
 ---
 # Syarat layanan dan refund
 

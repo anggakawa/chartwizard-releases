@@ -1,0 +1,39 @@
+---
+layout: null
+permalink: /sitemap.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{%- for p in site.pages -%}
+{%- assign include_page = true -%}
+{%- if p.sitemap == false or p.url == '/sitemap.xml' -%}
+  {%- assign include_page = false -%}
+{%- endif -%}
+{%- assign ext = p.url | split: '.' | last -%}
+{%- if ext == 'xml' or ext == 'txt' -%}
+  {%- assign include_page = false -%}
+{%- endif -%}
+{%- if include_page %}
+  <url>
+    <loc>{{ p.url | absolute_url | xml_escape }}</loc>
+    {%- assign alt_base = p.alt_url | split: '#' | first -%}
+    {%- assign alt_rel = alt_base | relative_url -%}
+    {%- if p.alt_url and alt_rel != p.url %}
+    {%- assign alt_abs = alt_rel | absolute_url -%}
+    {%- assign self_abs = p.url | absolute_url -%}
+    {%- if p.lang == 'en' -%}
+      {%- assign id_abs = alt_abs -%}
+      {%- assign en_abs = self_abs -%}
+    {%- else -%}
+      {%- assign id_abs = self_abs -%}
+      {%- assign en_abs = alt_abs -%}
+    {%- endif %}
+    <xhtml:link rel="alternate" hreflang="id" href="{{ id_abs | xml_escape }}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ en_abs | xml_escape }}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ id_abs | xml_escape }}"/>
+    {%- endif %}
+  </url>
+{%- endif -%}
+{%- endfor %}
+</urlset>

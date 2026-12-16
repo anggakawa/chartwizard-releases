@@ -1,57 +1,273 @@
 {%- assign lang = page.lang | default: 'id' -%}
 {%- assign t = site.data.i18n[lang] -%}
 {%- assign r = site.data.release -%}
+{%- assign site_name = 'Chartwizard' -%}
+{%- if page.seo_title -%}
+  {%- assign meta_title = page.seo_title -%}
+{%- elsif page.title contains site_name -%}
+  {%- assign meta_title = page.title -%}
+{%- elsif page.title -%}
+  {%- capture meta_title %}{{ page.title }} · {{ site_name }}{% endcapture -%}
+{%- else -%}
+  {%- assign meta_title = site_name -%}
+{%- endif -%}
+{%- assign meta_description = page.description | default: t.description | normalize_whitespace -%}
+{%- assign robots = page.robots | default: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' -%}
+{%- assign og_type = page.og_type | default: 'website' -%}
+{%- assign canonical_url = page.url | absolute_url -%}
+{%- assign home_abs = t.home_url | absolute_url -%}
+{%- assign language_tag = 'id-ID' -%}
+{%- if lang == 'en' -%}{%- assign language_tag = 'en-US' -%}{%- endif -%}
+{%- assign alt_base = page.alt_url | split: '#' | first -%}
+{%- assign alt_rel = alt_base | relative_url -%}
+{%- assign has_translation = false -%}
+{%- if page.alt_url and alt_rel != page.url -%}
+  {%- assign has_translation = true -%}
+  {%- assign alt_abs = alt_rel | absolute_url -%}
+  {%- if lang == 'en' -%}
+    {%- assign id_abs = alt_abs -%}
+    {%- assign en_abs = canonical_url -%}
+  {%- else -%}
+    {%- assign id_abs = canonical_url -%}
+    {%- assign en_abs = alt_abs -%}
+  {%- endif -%}
+{%- endif -%}
 <!doctype html>
 <html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.title %}{{ page.title }} · {% endif %}Chartwizard</title>
-  <meta name="description" content="{{ t.description }}">
+  <title>{{ meta_title }}</title>
+  <meta name="description" content="{{ meta_description }}">
+  <meta name="author" content="Codewizard">
+  <meta name="robots" content="{{ robots }}">
   <meta name="theme-color" content="#f6f3ea">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="48x48">
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="icon" href="{{ '/assets/favicon-32.png' | relative_url }}" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
-  {%- capture share_title %}{% if page.title %}{{ page.title }} · {% endif %}Chartwizard{% endcapture %}
-  <link rel="canonical" href="{{ page.url | absolute_url }}">
-  {%- if page.alt_url %}
-  <link rel="alternate" hreflang="{% if lang == 'id' %}en{% else %}id{% endif %}" href="{{ page.alt_url | absolute_url }}">
+  {%- unless page.canonical == false %}
+  <link rel="canonical" href="{{ canonical_url }}">
+  {%- endunless %}
+  {%- if has_translation %}
+  <link rel="alternate" hreflang="{{ lang }}" href="{{ canonical_url }}">
+  <link rel="alternate" hreflang="{% if lang == 'en' %}id{% else %}en{% endif %}" href="{{ alt_abs }}">
+  <link rel="alternate" hreflang="x-default" href="{{ id_abs }}">
   {%- endif %}
   <meta property="og:site_name" content="Chartwizard">
-  <meta property="og:title" content="{{ share_title }}">
-  <meta property="og:description" content="{{ t.description }}">
-  <meta property="og:url" content="{{ page.url | absolute_url }}">
-  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ meta_title }}">
+  <meta property="og:description" content="{{ meta_description }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:type" content="{{ og_type }}">
   <meta property="og:locale" content="{% if lang == 'en' %}en_US{% else %}id_ID{% endif %}">
+  {%- if has_translation %}
+  <meta property="og:locale:alternate" content="{% if lang == 'en' %}id_ID{% else %}en_US{% endif %}">
+  {%- endif %}
   <meta property="og:image" content="{{ '/assets/og.png' | absolute_url }}">
+  <meta property="og:image:secure_url" content="{{ '/assets/og.png' | absolute_url }}">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{{ t.og_image_alt }}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ share_title }}">
-  <meta name="twitter:description" content="{{ t.description }}">
+  <meta name="twitter:title" content="{{ meta_title }}">
+  <meta name="twitter:description" content="{{ meta_description }}">
   <meta name="twitter:image" content="{{ '/assets/og.png' | absolute_url }}">
+  <meta name="twitter:image:alt" content="{{ t.og_image_alt }}">
   <link rel="preload" href="{{ '/assets/fonts/instrument-sans-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/instrument-serif-italic-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
   <script>document.documentElement.classList.add("js");</script>
+  {%- unless page.schema == false %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Chartwizard",
-    "applicationCategory": "FinanceApplication",
-    "operatingSystem": "Windows 10, Windows 11, macOS Apple Silicon",
-    "softwareVersion": "{{ r.version }}",
-    "license": "https://github.com/anggakawa/chartwizard/blob/main/LICENSE",
-    "url": "{{ '/' | absolute_url }}",
-    "downloadUrl": "{{ r.url }}",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IDR" },
-    "sameAs": ["https://github.com/anggakawa/chartwizard"]
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://codewizard.id/#organization",
+        "name": "Codewizard",
+        "url": "https://codewizard.id/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://codewizard.id/apple-touch-icon.png",
+          "width": 180,
+          "height": 180
+        },
+        "description": "Studio produk independen asal Indonesia yang membangun aplikasi untuk pasar saham IDX/BEI: Chartwizard dan Running Trade Radar.",
+        "email": "angga@codewizard.id",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "angga@codewizard.id",
+          "contactType": "customer support",
+          "availableLanguage": ["id", "en"]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://chart.codewizard.id/#website",
+        "url": "https://chart.codewizard.id/",
+        "name": "Chartwizard",
+        "description": {{ t.description | normalize_whitespace | jsonify }},
+        "inLanguage": ["id-ID", "en-US"],
+        "publisher": { "@id": "https://codewizard.id/#organization" }
+      },
+      {%- if page.nav == 'download' %}
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://chart.codewizard.id/#software",
+        "name": "Chartwizard",
+        "url": "https://chart.codewizard.id/",
+        "description": {{ t.description | normalize_whitespace | jsonify }},
+        "applicationCategory": "FinanceApplication",
+        "applicationSubCategory": "Stock charting and technical analysis",
+        "operatingSystem": "Windows 10, Windows 11, macOS (Apple Silicon, Beta), Linux x64 (headless)",
+        "softwareVersion": {{ r.version | jsonify }},
+        "license": {{ t.license_url | jsonify }},
+        "isAccessibleForFree": true,
+        "downloadUrl": {{ r.url | jsonify }},
+        "installUrl": "https://chart.codewizard.id/#install",
+        "softwareHelp": {{ t.guide_url | absolute_url | jsonify }},
+        "screenshot": [
+          {%- for tab in t.tour.tabs %}
+          {{ '/images/' | append: tab.shot | append: '.webp' | absolute_url | jsonify }}{% unless forloop.last %},{% endunless %}
+          {%- endfor %}
+        ],
+        "featureList": {{ t.open_source.open_items | concat: t.open_source.pro_items | jsonify }},
+        "inLanguage": ["id-ID", "en-US"],
+        "author": { "@id": "https://codewizard.id/#organization" },
+        "publisher": { "@id": "https://codewizard.id/#organization" },
+        "sameAs": [{{ t.source_url | jsonify }}, {{ t.releases_url | jsonify }}],
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": {{ t.pricing.free_name | append: ' — ' | append: t.pricing.free_tag | jsonify }},
+            "price": "0",
+            "priceCurrency": "IDR",
+            "availability": "https://schema.org/InStock",
+            "url": "https://chart.codewizard.id/#download"
+          },
+          {
+            "@type": "Offer",
+            "name": {{ t.pricing.pro_name | append: ' — ' | append: t.checkout.monthly | jsonify }},
+            "price": {{ t.pricing.pro_price_monthly_idr | jsonify }},
+            "priceCurrency": "IDR",
+            "availability": "https://schema.org/InStock",
+            "url": {{ site.url | append: t.checkout_url | append: '?plan=monthly' | jsonify }},
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": {{ t.pricing.pro_price_monthly_idr | jsonify }},
+              "priceCurrency": "IDR",
+              "billingDuration": "P1M"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": {{ t.pricing.pro_name | append: ' — ' | append: t.checkout.yearly | jsonify }},
+            "price": {{ t.pricing.pro_price_yearly_idr | jsonify }},
+            "priceCurrency": "IDR",
+            "availability": "https://schema.org/InStock",
+            "url": {{ site.url | append: t.checkout_url | append: '?plan=yearly' | jsonify }},
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": {{ t.pricing.pro_price_yearly_idr | jsonify }},
+              "priceCurrency": "IDR",
+              "billingDuration": "P1Y"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": {{ canonical_url | append: '#faq' | jsonify }},
+        "inLanguage": {{ language_tag | jsonify }},
+        "isPartOf": { "@id": "https://chart.codewizard.id/#website" },
+        "mainEntity": [
+          {%- for item in t.faq.items %}
+          {%- capture faq_answer %}{{ item.a | replace: '%source%', t.source_url | replace: '%boundary%', t.boundary_url | strip_html | normalize_whitespace }}{% endcapture %}
+          {
+            "@type": "Question",
+            "name": {{ item.q | jsonify }},
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": {{ faq_answer | jsonify }}
+            }
+          }{% unless forloop.last %},{% endunless %}
+          {%- endfor %}
+        ]
+      },
+      {%- endif %}
+      {%- if page.nav == 'guide' or page.nav == 'activate' %}
+      {
+        "@type": "TechArticle",
+        "@id": {{ canonical_url | append: '#webpage' | jsonify }},
+        "url": {{ canonical_url | jsonify }},
+        "headline": {{ meta_title | jsonify }},
+        "name": {{ meta_title | jsonify }},
+        "description": {{ meta_description | jsonify }},
+        "inLanguage": {% if page.bilingual %}["id-ID", "en-US"]{% else %}{{ language_tag | jsonify }}{% endif %},
+        "isPartOf": { "@id": "https://chart.codewizard.id/#website" },
+        "mainEntityOfPage": {{ canonical_url | jsonify }},
+        "author": { "@id": "https://codewizard.id/#organization" },
+        "publisher": { "@id": "https://codewizard.id/#organization" },
+        "about": { "@type": "SoftwareApplication", "name": "Chartwizard", "url": "https://chart.codewizard.id/" }
+      },
+      {%- elsif page.nav == 'legal' %}
+      {
+        "@type": "WebPage",
+        "@id": {{ canonical_url | append: '#webpage' | jsonify }},
+        "url": {{ canonical_url | jsonify }},
+        "name": {{ meta_title | jsonify }},
+        "description": {{ meta_description | jsonify }},
+        "inLanguage": ["id-ID", "en-US"],
+        "isPartOf": { "@id": "https://chart.codewizard.id/#website" },
+        "about": { "@type": "SoftwareApplication", "name": "Chartwizard", "url": "https://chart.codewizard.id/" },
+        "publisher": { "@id": "https://codewizard.id/#organization" }
+      },
+      {%- else %}
+      {
+        "@type": "WebPage",
+        "@id": {{ canonical_url | append: '#webpage' | jsonify }},
+        "url": {{ canonical_url | jsonify }},
+        "name": {{ meta_title | jsonify }},
+        "description": {{ meta_description | jsonify }},
+        "inLanguage": {{ language_tag | jsonify }},
+        "isPartOf": { "@id": "https://chart.codewizard.id/#website" },
+        "about": { "@id": "https://chart.codewizard.id/#software" },
+        "publisher": { "@id": "https://codewizard.id/#organization" },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://chart.codewizard.id/assets/og.png",
+          "width": 1200,
+          "height": 630
+        }
+      }{% unless page.nav == 'download' %},{% endunless %}
+      {%- endif %}
+      {%- unless page.nav == 'download' %}
+      {
+        "@type": "BreadcrumbList",
+        "@id": {{ canonical_url | append: '#breadcrumb' | jsonify }},
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": {{ t.breadcrumb_home | jsonify }},
+            "item": {{ home_abs | jsonify }}
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": {{ page.title | default: meta_title | jsonify }},
+            "item": {{ canonical_url | jsonify }}
+          }
+        ]
+      }
+      {%- endunless %}
+    ]
   }
   </script>
+  {%- endunless %}
 </head>
 <body class="{% if page.nav == 'guide' or page.nav == 'activate' or page.nav == 'legal' or page.nav == 'checkout' %}page-doc{% else %}page-home{% endif %}">
   <a class="skip-link" href="#main">{{ t.skip_link }}</a>

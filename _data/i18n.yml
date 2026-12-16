@@ -2,8 +2,8 @@
 # Strings may hold HTML. %file% is replaced with the installer's file name, %version% with the release version.
 id:
   description: >-
-    Chartwizard adalah aplikasi desktop open source untuk charting, scanner, screener, dan riset saham BEI/IDX.
-    Jalan lokal di PC kamu dengan data dari provider pilihanmu. Pro Research menambahkan backtest dan strategi.
+    Chartwizard adalah aplikasi desktop open source untuk charting, scanner pola, screener, dan riset saham BEI/IDX.
+    Jalan lokal di PC-mu, dengan backtest di Pro Research.
   nav_features: Fitur
   nav_source: Open source
   nav_pricing: Harga
@@ -53,6 +53,7 @@ id:
   footer_trademark: Merek & fork
   footer_data_note: Chartwizard tidak menjual data dan tidak terafiliasi dengan provider mana pun.
   footer_analysis_note: Pro membayar fitur analisis, bukan data.
+  breadcrumb_home: Beranda
   back_home: Kembali ke halaman unduh
   on_this_page: Isi halaman
   guide_eyebrow: PANDUAN
@@ -276,6 +277,8 @@ id:
     pro_tag: "Add-on"
     pro_price_monthly: "Rp149.000"
     pro_price_yearly: "Rp1.490.000"
+    pro_price_monthly_idr: "149000"
+    pro_price_yearly_idr: "1490000"
     pro_period_monthly: "/ bulan"
     pro_period_yearly: "/ tahun"
     pro_save: "2 bulan gratis"
@@ -556,8 +559,8 @@ id:
 
 en:
   description: >-
-    Chartwizard is an open-source desktop app for charting, scanning, screening, and researching IDX stocks. It runs
-    locally on your PC with data from your own provider. Pro Research adds backtests and strategy testing.
+    Chartwizard is an open-source desktop app for charting, scanning patterns, screening, and researching IDX stocks.
+    It runs locally on your PC, with backtesting in Pro Research.
   nav_features: Features
   nav_source: Open source
   nav_pricing: Pricing
@@ -607,6 +610,7 @@ en:
   footer_trademark: Trademark & forks
   footer_data_note: Chartwizard does not sell data and is not affiliated with any provider.
   footer_analysis_note: Pro pays for analysis, not for data.
+  breadcrumb_home: Home
   back_home: Back to download
   on_this_page: On this page
   guide_eyebrow: GUIDE
@@ -831,6 +835,8 @@ en:
     pro_tag: "Add-on"
     pro_price_monthly: "Rp149,000"
     pro_price_yearly: "Rp1,490,000"
+    pro_price_monthly_idr: "149000"
+    pro_price_yearly_idr: "1490000"
     pro_period_monthly: "/ month"
     pro_period_yearly: "/ year"
     pro_save: "2 months free"

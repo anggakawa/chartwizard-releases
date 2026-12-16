@@ -6,6 +6,9 @@ eyebrow: LEGAL
 permalink: /privasi/
 alt_url: /privasi/#english
 title: Kebijakan privasi
+seo_title: "Kebijakan Privasi Chartwizard · Codewizard"
+description: "Kebijakan privasi Chartwizard dan Codewizard: data apa yang tetap di PC kamu, data yang disimpan saat membeli Pro, dan cara melihat atau menghapusnya."
+bilingual: true
 ---
 # Kebijakan privasi
 

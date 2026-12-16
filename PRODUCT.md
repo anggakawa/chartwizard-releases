@@ -89,6 +89,7 @@ changes none of them.
 - Arthara Live is a separate partner add-on, not part of Pro. Its Rp250.000/month price and the direct API plan prices
   (Sandbox, Investor, Analyst, Quant, Desk, Enterprise) live in `_data/i18n.yml`; arthara.id/api is the source of truth,
   and the page links there. Update the numbers when Arthara changes them.
+- SEO lives in `_layouts/default.html` and the page front matter (static files have none): per-page titles and descriptions, self-canonical URLs, reciprocal `hreflang` links for translated pages (Indonesian is `x-default`), Open Graph/Twitter tags, robots meta, and JSON-LD (Organization, WebSite, SoftwareApplication + FAQPage on the download pages, TechArticle on guides, WebPage and BreadcrumbList elsewhere). `sitemap.xml` is generated from `site.pages`, skips pages with `sitemap: false` (checkout and 404), and lists `xhtml:link` alternates for translated pages. `/checkout/` and `/en/checkout/` are `noindex, follow`; `404.html` is `noindex` with no canonical or schema. `robots.txt` and `llms.txt` are static files.
 - `DESIGN.md`, `PRODUCT.md` and `README.md` are excluded from the build.
 
 ## Brand Commitments

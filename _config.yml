@@ -29,8 +29,33 @@ optional_front_matter:
 # language and other-language page are set here.
 defaults:
   - scope: { path: "TUTORIALS-ID.md" }
-    values: { layout: doc, lang: id, nav: guide, alt_url: TUTORIALS.html, title: "Panduan Chartwizard" }
+    values:
+      layout: doc
+      lang: id
+      nav: guide
+      alt_url: TUTORIALS.html
+      title: "Panduan Chartwizard"
+      seo_title: "Panduan Chartwizard: Charting, Scanner & Backtest Saham IDX"
+      description: "Panduan lengkap Chartwizard untuk saham IDX/BEI: sinkronisasi data, membaca chart, Scanner, Screener, rotasi sektor, paper trading, backtest, MCP, dan aktivasi Pro."
+      og_type: article
   - scope: { path: "TUTORIALS.md" }
-    values: { layout: doc, lang: en, nav: guide, alt_url: TUTORIALS-ID.html, title: "Chartwizard tutorials" }
+    values:
+      layout: doc
+      lang: en
+      nav: guide
+      alt_url: TUTORIALS-ID.html
+      title: "Chartwizard tutorials"
+      seo_title: "Chartwizard Tutorials: IDX Charting, Scanner & Backtesting Guide"
+      description: "Complete Chartwizard tutorials for IDX stocks: sync market data, read charts, use the Scanner, Screener, sector rotation, paper trading, backtests, MCP, and activate Pro."
+      og_type: article
   - scope: { path: "ACTIVATE-PRO.md" }
-    values: { layout: doc, lang: id, nav: activate, alt_url: "ACTIVATE-PRO.html#english", title: "Cara mengaktifkan Chartwizard Pro" }
+    values:
+      layout: doc
+      lang: id
+      nav: activate
+      alt_url: "ACTIVATE-PRO.html#english"
+      title: "Cara mengaktifkan Chartwizard Pro"
+      seo_title: "Cara Mengaktifkan Chartwizard Pro (Lynk.id & QRIS)"
+      description: "Langkah membeli dan mengaktifkan lisensi Chartwizard Pro Research lewat QRIS di aplikasi atau Lynk.id: Order ID, PC kedua, perpanjangan, dan solusi error."
+      bilingual: true
+      og_type: article
