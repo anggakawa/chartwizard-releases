@@ -11,7 +11,7 @@ contact_whatsapp: ""
 # The server that sells Pro by QRIS. Its SITE_URL must be this site's url, or the checkout cannot reach it.
 licence_server: "https://licenses.mangga.dev"
 # QRIS on the checkout page: "off", "preview" (only at /checkout/?qris=1) or "on". Also off while the server takes no QRIS.
-qris_checkout: "preview"
+qris_checkout: "on"
 
 markdown: kramdown
 kramdown:
