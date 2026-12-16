@@ -1,0 +1,51 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign c = t.checkout -%}
+{%- assign d = c.done -%}
+<section class="checkout">
+  <div class="wrap">
+    <a class="doc-back" href="{{ t.home_url | relative_url }}#pricing"><span aria-hidden="true">←</span> {{ c.back }}</a>
+    <header class="checkout-head">
+      <h1>{{ d.title }}</h1>
+    </header>
+
+    <div class="pay-status" data-pay-status data-server="{{ site.licence_server }}">
+      <div aria-live="polite">
+        <div data-state="loading" class="checkout-js">
+          <p>{{ d.loading }}</p>
+        </div>
+        <div data-state="pending" hidden>
+          <h2>{{ d.pending_title }}</h2>
+          <p data-polling>{{ d.pending_body }}</p>
+          <p data-stopped hidden>{{ d.waiting_body }}</p>
+          <a class="btn btn-primary" data-pay-again href="{{ t.checkout_url | relative_url }}">{{ d.pending_button }}</a>
+          <button class="btn btn-outline" type="button" data-check data-stopped hidden>{{ d.waiting_button }}</button>
+        </div>
+        <div data-state="completed" hidden>
+          <h2>{{ d.completed_title }}</h2>
+          <p>{{ d.completed_body }}</p>
+          <ol class="checkout-after">
+            {%- for step in c.qris_after_steps %}
+            <li>{{ step }}</li>
+            {%- endfor %}
+          </ol>
+          <a class="text-link" href="{{ t.activate_url | relative_url }}">{{ t.pricing.activate_link }} <span aria-hidden="true">→</span></a>
+        </div>
+        <div data-state="closed" hidden>
+          <h2>{{ d.closed_title }}</h2>
+          <p>{{ d.closed_body }}</p>
+          <a class="btn btn-primary" href="{{ t.checkout_url | relative_url }}">{{ d.closed_button }}</a>
+        </div>
+        <div data-state="missing" hidden>
+          <h2>{{ d.missing_title }}</h2>
+          <p>{{ d.missing_body }}</p>
+          <a class="btn btn-outline" href="{{ t.contact_url | relative_url }}">{{ d.missing_button }}</a>
+        </div>
+        <p class="checkout-error" data-status-error hidden></p>
+      </div>
+      <p class="summary-note" data-order hidden>{{ d.order_label }}: <span data-order-id></span></p>
+      <noscript><p>{{ d.missing_body }}</p></noscript>
+    </div>
+    <script type="application/json" data-checkout-messages>{{ c.messages | jsonify }}</script>
+  </div>
+</section>
+<script type="module" src="{{ '/assets/checkout-done.mjs' | relative_url }}"></script>

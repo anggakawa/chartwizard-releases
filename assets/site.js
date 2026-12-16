@@ -85,42 +85,6 @@
     });
   });
 
-  /* Checkout ---------------------------------------------------------------- */
-  const checkout = $('[data-checkout]');
-  if (checkout) {
-    const plans = $$('input[name="plan"]', checkout);
-    const agree = $('input[name="agree"]', checkout);
-    const error = $('[data-error]', checkout);
-    const picked = () => plans.find(input => input.checked) ?? plans[0];
-    const showPlan = () => {
-      const { dataset } = picked();
-      $$('[data-out]', checkout).forEach((el) => { el.textContent = dataset[el.dataset.out]; });
-    };
-    const showError = (on) => {
-      error.hidden = !on;
-      agree.setAttribute('aria-invalid', String(on));
-    };
-
-    // The price cards link here with ?plan=monthly or ?plan=yearly.
-    const wanted = new URLSearchParams(window.location.search).get('plan');
-    const match = plans.find(input => input.value === wanted);
-    if (match) match.checked = true;
-    showPlan();
-    window.addEventListener('pageshow', showPlan);
-
-    plans.forEach(input => input.addEventListener('change', showPlan));
-    agree.addEventListener('change', () => showError(false));
-    checkout.addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (!agree.checked) {
-        showError(true);
-        agree.focus();
-        return;
-      }
-      window.location.assign(picked().dataset.url);
-    });
-  }
-
   /* Product tour ------------------------------------------------------------ */
   $$('[data-tour]').forEach((tour) => {
     const tabs = $$('.tour-tab', tour);
