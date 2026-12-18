@@ -78,6 +78,9 @@
   <link rel="preload" href="{{ '/assets/fonts/instrument-sans-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/instrument-serif-italic-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  {%- if site.goatcounter and site.goatcounter != "" and page.nav != 'checkout' %}
+  <meta name="goatcounter" content="https://{{ site.goatcounter }}.goatcounter.com/count">
+  {%- endif %}
   <script>document.documentElement.classList.add("js");</script>
   {%- unless page.schema == false %}
   <script type="application/ld+json">
