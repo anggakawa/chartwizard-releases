@@ -12,7 +12,7 @@ bilingual: true
 ---
 # Kebijakan privasi
 
-Berlaku sejak 16 Desember 2026. [English version below](#english).
+Berlaku sejak 18 Desember 2026. [English version below](#english).
 
 Halaman ini menjelaskan data yang disimpan **Codewizard** saat kamu memakai Chartwizard dan membeli Pro Research.
 
@@ -43,6 +43,8 @@ Kami **tidak** menerima atau menyimpan nomor kartu, PIN, atau kata sandi bankmu.
 - **Sumopod** memproses pembayaran QRIS dan punya kebijakan privasinya sendiri.
 - **Penyedia email** mengirim kode masuk dan struk dari kami.
 - **GitHub** menampung situs ini dan file unduhan.
+- **GoatCounter** menghitung kunjungan ke situs ini dan klik tombol unduh: halaman yang dibuka, situs asal, browser,
+  ukuran layar, dan negara. Tanpa cookie, dan tidak menyimpan data yang bisa mengenali kamu.
 - **Provider data pasar** yang kamu pilih menerima permintaan langsung dari PC kamu.
 
 ## Melihat atau menghapus datamu
@@ -55,7 +57,7 @@ Catatan transaksi tanpa emailmu bisa tetap kami simpan untuk keperluan pajak.
 ## English
 {: #english}
 
-In effect from 16 December 2026.
+In effect from 18 December 2026.
 
 This page explains what **Codewizard** stores when you use Chartwizard and buy Pro Research.
 
@@ -85,6 +87,8 @@ We do **not** receive or store card numbers, PINs, or bank passwords. We do not 
 - **Sumopod** processes QRIS payments under its own privacy policy.
 - **An email provider** sends our sign-in codes and receipts.
 - **GitHub** hosts this site and the downloads.
+- **GoatCounter** counts visits to this site and clicks on the download buttons: the page opened, the referring site,
+  browser, screen size, and country. No cookies, and nothing stored that identifies you.
 - **The market data provider** you choose receives requests straight from your PC.
 
 ### Seeing or deleting your data

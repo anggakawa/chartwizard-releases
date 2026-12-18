@@ -43,11 +43,11 @@
       <p class="hero-lead" data-reveal>{{ t.hero.lead }}</p>
 
       <div class="hero-actions" data-reveal>
-        <a class="btn btn-primary btn-lg" href="{{ href }}"{% if r %} download{% endif %}>
+        <a class="btn btn-primary btn-lg" href="{{ href }}"{% if r %} download{% endif %} data-track="download-windows" data-track-from="hero">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
           {{ t.hero.download_windows }}
         </a>
-        <a class="btn btn-outline btn-lg" href="{{ mac_dmg }}" download>
+        <a class="btn btn-outline btn-lg" href="{{ mac_dmg }}" download data-track="download-mac" data-track-from="hero">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
           {{ t.hero.download_mac }}
         </a>
@@ -283,7 +283,7 @@
           <li><span class="check" aria-hidden="true">✓</span>{{ item }}</li>
           {%- endfor %}
         </ul>
-        <a class="btn btn-outline btn-full" href="{{ href }}"{% if r %} download{% endif %}>{{ t.pricing.free_cta }}</a>
+        <a class="btn btn-outline btn-full" href="{{ href }}"{% if r %} download{% endif %} data-track="download-windows" data-track-from="pricing">{{ t.pricing.free_cta }}</a>
         <p class="price-open-note"><span class="green-dot" aria-hidden="true"></span><a class="text-link" href="{{ t.source_url }}">{{ t.pricing.free_note }} <span aria-hidden="true">↗</span></a></p>
       </article>
 
@@ -519,11 +519,11 @@
     <h2>{{ t.closer.title }}</h2>
     <p class="closer-lead">{{ t.closer.body }}</p>
     <div class="hero-actions closer-actions">
-      <a class="btn btn-light btn-lg" href="{{ href }}"{% if r %} download{% endif %}>
+      <a class="btn btn-light btn-lg" href="{{ href }}"{% if r %} download{% endif %} data-track="download-windows" data-track-from="closer">
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
         {{ t.closer.download_windows }}
       </a>
-      <a class="btn btn-ghost-light btn-lg" href="{{ mac_dmg }}" download>
+      <a class="btn btn-ghost-light btn-lg" href="{{ mac_dmg }}" download data-track="download-mac" data-track-from="closer">
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
         {{ t.closer.download_mac }}
       </a>

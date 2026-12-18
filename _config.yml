@@ -13,6 +13,10 @@ licence_server: "https://licenses.mangga.dev"
 # QRIS on the checkout page: "off", "preview" (only at /checkout/?qris=1) or "on". Also off while the server takes no QRIS.
 qris_checkout: "on"
 
+# GoatCounter site code (https://<code>.goatcounter.com): cookieless page views and download-button clicks.
+# Empty turns counting off. The checkout pages never count.
+goatcounter: "anggakawa"
+
 markdown: kramdown
 kramdown:
   input: GFM

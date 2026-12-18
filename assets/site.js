@@ -570,4 +570,30 @@
       if (!animating) { animating = true; window.requestAnimationFrame(animate); }
     });
   }
+
+  /* Visit and download counts ----------------------------------------------- */
+  // Cookieless counts sent to GoatCounter's /count endpoint with its documented pixel parameters (the same requests its
+  // count.js makes), so no third-party script runs here. The layout names the endpoint only when _config.yml has a
+  // GoatCounter code and the page is not a checkout page. Local builds and automated browsers never count.
+  const counter = $('meta[name="goatcounter"]')?.content;
+  const localHost = location.protocol === 'file:' ||
+    /^(localhost|127\.|0\.0\.0\.0|\[::1\]|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname);
+  if (counter && !localHost && !navigator.webdriver) {
+    const send = (params) => {
+      const url = counter + '?' + new URLSearchParams({ ...params, rnd: Math.random().toString(36).slice(2) });
+      if (!(navigator.sendBeacon && navigator.sendBeacon(url))) new Image().src = url;
+    };
+    // The path only: a query string can carry campaign tags or anything else someone pasted into a link.
+    send({
+      p: location.pathname,
+      t: document.title,
+      r: document.referrer,
+      s: [screen.width, screen.height, window.devicePixelRatio || 1].join(','),
+    });
+    // A click on a download button is an event named after the platform; its title says which button and language.
+    $$('[data-track]').forEach((link) => link.addEventListener('click', () => {
+      const from = link.dataset.trackFrom || 'link';
+      send({ p: link.dataset.track, t: from + ' (' + document.documentElement.lang + ')', e: 'true' });
+    }));
+  }
 })();
